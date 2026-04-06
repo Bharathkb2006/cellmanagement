@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brakes India - Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="logo">
+    <img id="logoImage" src="brakes india pagr.png" alt="Brakes India Logo" class="site-logo">
+    </div>
+    <a href="admin-login.html" class="profile-icon profile-link" aria-label="Admin Login">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- Slide-out menu -->
+  <nav class="side-menu" id="sideMenu" aria-hidden="true">
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="menu-panel">
+      <div class="menu-panel-scroll">
+        <ul class="menu-list">
+          <li><a href="index.html" class="menu-link active">Home</a></li>
+          <li class="menu-parent">
+            <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+              &gt; Cell Management
+            </button>
+            <ul class="submenu" hidden>
+              <li class="menu-parent">
+                <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+                  &gt; Safety
+                </button>
+                <ul class="submenu" hidden>
+                  <li><a href="Safetyaccidentmonitor.html" class="menu-link submenu-link">SHIFT WISE ACCIDENT MONITORING </a></li>
+                  <li><a href="accidenttrend.html" class="menu-link submenu-link">ACCIDENT TREND MONTHLY</a></li>
+                  <li><a href="kaizen.html" class="menu-link submenu-link">KAIZENS</a></li>
+                </ul>
+              </li>
+              <li class="menu-parent">
+                <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+                  &gt; Quality
+                </button>
+                <ul class="submenu" hidden>
+                  <li><a href="dailyrejection.html" class="menu-link submenu-link">DAILY REJECTION TREND</a></li>
+                  <li><a href="monthlyrejection.html" class="menu-link submenu-link">MONTHLY REJECTION TREND</a></li>
+                  <li><a href="problemcounter.html" class="menu-link submenu-link">PROBLEM COUNTER MEASURES </a></li>
+                </ul>
+              </li>
+              <li class="menu-parent">
+                <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+                  &gt; Production
+                </button>
+                <ul class="submenu" hidden>
+                  <li><a href="planvsactual.html" class="menu-link submenu-link">PLAN VS ACTUAL TREND</a></li>
+                  <li><a href="changeovertime.html" class="menu-link submenu-link">CHANGE OVER TIME MONOTORING</a></li>
+                  <li><a href="gapanalysis.html" class="menu-link submenu-link">GAP ANALYSIS SHEET</a></li>
+                </ul>
+              </li>
+              <li class="menu-parent">
+                <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+                  &gt; STD. Work
+                </button>
+                <ul class="submenu" hidden>
+                  <li><a href="dailyprocesscheck.html" class="menu-link submenu-link">DAILY PROCESS CHECK PLAN & SHEET </a></li>
+                  <li><a href="stdworkproblemsolving.html" class="menu-link submenu-link">STD WORK PROBLEM SOLVING SHEET</a></li>
+                </ul>
+              </li>
+              <li class="menu-parent">
+                <button type="button" class="menu-link menu-parent-toggle" aria-expanded="false">
+                  &gt; Human Dev
+                </button>
+                <ul class="submenu" hidden>
+                  <li><a href="absenttrend.html" class="menu-link submenu-link">ABSENTEESM TREND - DAILY </a></li>
+                  <li><a href="operatorskill.html" class="menu-link submenu-link">OPERATOR SKILL MATRIX</a></li>
+                  <li><a href="trainingschedule.html" class="menu-link submenu-link">OPERATOR TRAINING SCHEDULE</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main: Home with video background -->
+  <main class="main-content home-page">
+    <div class="video-backdrop">
+      <video class="bg-video" autoplay muted loop playsinline id="bgVideo">
+        <source id="homeVideoSource" src="video/absvideo.mp4" type="video/mp4">
+        <!-- Fallback background image if video not available -->
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="home-content">
+      <h1 id="homeTitle" class="home-title about-us-heading animate-in">ABOUT US</h1>
+      <p id="homeDescription" class="home-desc animate-in delay-1">Brakes India Private Limited, founded in 1962 and part of the TVS Group, is India's largest manufacturer of automotive braking systems and a major global supplier. Headquartered in Chennai, it operates over 21 manufacturing locations, offering braking solutions for passenger vehicles, commercial vehicles.</p>
+    </div>
+    <audio id="bgmusic" loop>
+      <source src="audiocoffee-afternoon-tea-128802.mp3" type="audio/mp3">
+    </audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

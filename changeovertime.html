@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Over Time Monitoring</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="cot-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <main class="cot-shell">
+    <section class="cot-sheet" aria-label="Change over time monitoring">
+      <header class="cot-topbar">
+        <div class="cot-meta-left">
+          <div class="cot-meta-line"><span class="cot-meta-k">Month</span><span class="cot-meta-v" id="cotMonth">Jan-26</span></div>
+          <div class="cot-meta-line"><span class="cot-meta-k">Shift</span><span class="cot-meta-v" id="cotShift">D/S</span></div>
+        </div>
+
+        <div class="cot-title">
+          <h1 class="cot-h1">CHANGE OVER TIME MONITORING</h1>
+        </div>
+
+        <div class="cot-meta-right">
+          <div class="cot-meta-line"><span class="cot-meta-k">Unit</span><span class="cot-meta-v" id="cotUnit">18/SCS</span></div>
+          <div class="cot-meta-line"><span class="cot-meta-k">Cell</span><span class="cot-meta-v" id="cotCell">BAL</span></div>
+        </div>
+      </header>
+
+      <section class="cot-chart-wrap">
+        <div class="cot-chart-box">
+          <canvas id="cotChart" aria-label="Actual change over time bar chart"></canvas>
+        </div>
+      </section>
+
+      <section class="cot-table-wrap" aria-label="Change over time table">
+        <table class="cot-table" id="cotTable">
+          <thead id="cotThead"></thead>
+          <tbody id="cotTbody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <script src="page-content.js"></script>
+  <script src="changeovertime.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standard Work Problem Solving Sheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="swps-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="swps-shell">
+    <div class="swps-frame">
+      <div class="swps-header">
+        <div class="swps-title" style="margin-left: 60px;">STANDARD WORK PROBLEM SOLVING SHEET</div>
+        <div class="swps-meta-box" style="margin-right: 70px;">
+          <div><span class="swps-meta-label">UNIT :</span> <span id="swpsUnit">18/SCS</span></div>
+          <div><span class="swps-meta-label">CELL :</span> <span id="swpsCell">BAL</span></div>
+        </div>
+      </div>
+
+      <div class="swps-table-wrap">
+        <table class="swps-table" id="swpsTable">
+          <thead>
+            <tr>
+              <th class="swps-col-sno">S.no</th>
+              <th class="swps-col-date">Date</th>
+              <th class="swps-col-process">Process name</th>
+              <th class="swps-col-problem">Problem point</th>
+              <th class="swps-col-counter">Countermeasure</th>
+              <th class="swps-col-resp">Resp.</th>
+              <th class="swps-col-target">Tgt. Date</th>
+              <th class="swps-col-status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="swpsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="swps-footer">
+        <div>ISSUE NO : <span id="swpsIssue">1</span></div>
+        <div>DOC NO : <span id="swpsDoc">CM / SW / 003</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bi_content_v1';
+
+      function safeStr(v) { return typeof v === 'string' ? v : ''; }
+
+      function loadContent() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; }
+        catch (_) { return {}; }
+      }
+
+      function ensureModel(content) {
+        content.stdWork = content.stdWork || {};
+        content.stdWork.problemSolvingSheet = content.stdWork.problemSolvingSheet || {};
+        var m = content.stdWork.problemSolvingSheet;
+
+        if (typeof m.unit !== 'string') m.unit = '18/SCS';
+        if (typeof m.cell !== 'string') m.cell = 'BAL';
+        if (typeof m.issueNo !== 'string') m.issueNo = '1';
+        if (typeof m.docNo !== 'string') m.docNo = 'CM / SW / 003';
+
+        m.rows = Array.isArray(m.rows) ? m.rows.slice(0) : [];
+        while (m.rows.length < 18) m.rows.push(null);
+        m.rows = m.rows.slice(0, 18).map(function (r, idx) {
+          if (!r || typeof r !== 'object') r = {};
+          return {
+            sno: idx + 1,
+            date: safeStr(r.date),
+            process: safeStr(r.process),
+            problem: safeStr(r.problem),
+            counter: safeStr(r.counter),
+            resp: safeStr(r.resp),
+            targetDate: safeStr(r.targetDate),
+            status: safeStr(r.status)
+          };
+        });
+
+        return content;
+      }
+
+      var content = ensureModel(loadContent());
+      var model = content.stdWork.problemSolvingSheet;
+
+      document.getElementById('swpsUnit').textContent = safeStr(model.unit);
+      document.getElementById('swpsCell').textContent = safeStr(model.cell);
+      document.getElementById('swpsIssue').textContent = safeStr(model.issueNo);
+      document.getElementById('swpsDoc').textContent = safeStr(model.docNo);
+
+      var tbody = document.getElementById('swpsTbody');
+      tbody.innerHTML = '';
+      model.rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="swps-td-center">' + r.sno + '</td>' +
+          '<td>' + (r.date || '&nbsp;') + '</td>' +
+          '<td>' + (r.process || '&nbsp;') + '</td>' +
+          '<td>' + (r.problem || '&nbsp;') + '</td>' +
+          '<td>' + (r.counter || '&nbsp;') + '</td>' +
+          '<td>' + (r.resp || '&nbsp;') + '</td>' +
+          '<td>' + (r.targetDate || '&nbsp;') + '</td>' +
+          '<td>' + (r.status || '&nbsp;') + '</td>';
+        tbody.appendChild(tr);
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (!e || e.key !== STORAGE_KEY) return;
+        content = ensureModel(loadContent());
+        model = content.stdWork.problemSolvingSheet;
+        document.getElementById('swpsUnit').textContent = safeStr(model.unit);
+        document.getElementById('swpsCell').textContent = safeStr(model.cell);
+        document.getElementById('swpsIssue').textContent = safeStr(model.issueNo);
+        document.getElementById('swpsDoc').textContent = safeStr(model.docNo);
+        tbody.innerHTML = '';
+        model.rows.forEach(function (r) {
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="swps-td-center">' + r.sno + '</td>' +
+            '<td>' + (r.date || '&nbsp;') + '</td>' +
+            '<td>' + (r.process || '&nbsp;') + '</td>' +
+            '<td>' + (r.problem || '&nbsp;') + '</td>' +
+            '<td>' + (r.counter || '&nbsp;') + '</td>' +
+            '<td>' + (r.resp || '&nbsp;') + '</td>' +
+            '<td>' + (r.targetDate || '&nbsp;') + '</td>' +
+            '<td>' + (r.status || '&nbsp;') + '</td>';
+          tbody.appendChild(tr);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+

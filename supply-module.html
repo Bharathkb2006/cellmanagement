@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supply Module - IATF</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header - Hidden for Supply Module -->
+  <header class="header supply-module-hide-header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="logo">
+      <img src="brakes india pagr.png" alt="Brakes India Logo" class="site-logo">
+    </div>
+    <a href="admin-login.html" class="profile-icon profile-link" aria-label="Admin Login">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- Slide-out menu -->
+  <nav class="side-menu" id="sideMenu" aria-hidden="true">
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="menu-panel">
+      <ul class="menu-list">
+        <li><a href="index.html" class="menu-link">Home</a></li>
+        <li><a href="iatf.html" class="menu-link">IATF</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content supply-module-main">
+    <div class="supply-module-container">
+      <!-- Back Button -->
+      <button class="supply-back-btn" id="supplyBackBtn" title="Back to IATF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <!-- Charts Carousel -->
+      <div class="supply-carousel">
+        <!-- Slide 1: 4 Graphs -->
+        <div class="carousel-slide active" data-slide="1">
+          <div class="charts-grid-4">
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph1Title">Child Parts Line Stoppage</h3>
+              <canvas id="chart1"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph2Title">Customer Line Stoppage</h3>
+              <canvas id="chart2"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph3Title">Premium Freight</h3>
+              <canvas id="chart3"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph4Title">Inventory Trend IDM Parts</h3>
+              <canvas id="chart4"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: 3 Graphs -->
+        <div class="carousel-slide" data-slide="2">
+          <div class="charts-grid-3">
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph5Title">Supply Graph 5</h3>
+              <canvas id="chart5"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph6Title">Supply Graph 6</h3>
+              <canvas id="chart6"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3 class="chart-title" id="graph7Title">Supply Graph 7</h3>
+              <canvas id="chart7"></canvas>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-color target"></span>Target</span>
+                <span class="legend-item"><span class="legend-color actual"></span>Actual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Controls - At Bottom -->
+      <div class="carousel-nav">
+        <div class="carousel-indicators">
+          <button class="indicator active" data-slide="1" aria-label="Slide 1"></button>
+          <button class="indicator" data-slide="2" aria-label="Slide 2"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script>
+    // Register the datalabels plugin
+    Chart.register(ChartDataLabels);
+  </script>
+  <script src="supply-module.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

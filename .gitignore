@@ -1,0 +1,16 @@
+# Root
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React app (local deps/build)
+react-app/node_modules/
+react-app/dist/
+
+# Optional env files
+.env
+.env.*

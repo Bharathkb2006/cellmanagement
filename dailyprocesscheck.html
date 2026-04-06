@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Check Plan - Daily</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dpc-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="dpc-shell">
+    <div class="dpc-frame">
+      <div class="dpc-header">
+        <div class="dpc-header-left">
+          <div class="dpc-meta-line"><span>Shift:</span> <span id="dpcShift">Day shift</span></div>
+        </div>
+        <div class="dpc-header-title" id="dpcTitle">PROCESS CHECK PLAN - DAILY</div>
+        <div class="dpc-header-right">
+          <div class="dpc-meta-line" style="margin-right: 70px;"><span>Supervisor:</span> <span id="dpcSupervisor">G.T.Ram kannan</span></div>
+          <div class="dpc-meta-line" style="margin-right: 160px;"><span>Month:</span> <span id="dpcMonth">Jan-26</span></div>
+        </div>
+      </div>
+
+      <div class="pcs-slide-bar">
+        <div class="pcs-slide-label">PLAN</div>
+        <button type="button" class="pcs-nav-btn" id="dpcGoProcessSheet" aria-label="Go to process check sheet">&#9654;</button>
+      </div>
+
+      <div class="dpc-table-wrap" id="dpcTableWrap">
+        <table class="dpc-table" id="dpcTable">
+          <thead>
+            <tr>
+              <th class="dpc-col-sno">S.no</th>
+              <th class="dpc-col-member">Member</th>
+              <th class="dpc-col-process">Process name</th>
+              <th class="dpc-col-pa">Plan / Actual</th>
+              <th colspan="31" class="dpc-col-days">PROCESS CHECK DATE</th>
+            </tr>
+            <tr>
+              <th class="dpc-sticky"></th>
+              <th class="dpc-sticky"></th>
+              <th class="dpc-sticky"></th>
+              <th class="dpc-sticky"></th>
+              <th class="dpc-dayhead">1</th><th class="dpc-dayhead">2</th><th class="dpc-dayhead">3</th><th class="dpc-dayhead">4</th><th class="dpc-dayhead">5</th>
+              <th class="dpc-dayhead">6</th><th class="dpc-dayhead">7</th><th class="dpc-dayhead">8</th><th class="dpc-dayhead">9</th><th class="dpc-dayhead">10</th>
+              <th class="dpc-dayhead">11</th><th class="dpc-dayhead">12</th><th class="dpc-dayhead">13</th><th class="dpc-dayhead">14</th><th class="dpc-dayhead">15</th>
+              <th class="dpc-dayhead">16</th><th class="dpc-dayhead">17</th><th class="dpc-dayhead">18</th><th class="dpc-dayhead">19</th><th class="dpc-dayhead">20</th>
+              <th class="dpc-dayhead">21</th><th class="dpc-dayhead">22</th><th class="dpc-dayhead">23</th><th class="dpc-dayhead">24</th><th class="dpc-dayhead">25</th>
+              <th class="dpc-dayhead">26</th><th class="dpc-dayhead">27</th><th class="dpc-dayhead">28</th><th class="dpc-dayhead">29</th><th class="dpc-dayhead">30</th>
+              <th class="dpc-dayhead">31</th>
+            </tr>
+          </thead>
+          <tbody id="dpcTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="dpc-footer">
+        <div class="dpc-footer-left">
+          <div>ISSUE NO : <span id="dpcIssue">2</span></div>
+          <div class="dpc-color-tools" aria-label="Color tools">
+            <span class="dpc-color-label">Colors:</span>
+            <button type="button" class="dpc-color" id="dpcColor1" aria-label="Color 1"></button>
+            <button type="button" class="dpc-color" id="dpcColor2" aria-label="Color 2"></button>
+            <button type="button" class="dpc-color-clear" id="dpcClear" aria-label="Clear selection">Clear</button>
+          </div>
+        </div>
+        <div>DOC NO : <span id="dpcDoc">CM / SW / 001</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bi_content_v1';
+      var MEMBER_COUNT = 20;
+
+      function safeStr(v) { return typeof v === 'string' ? v : ''; }
+
+      function loadContent() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveContent(next) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+      }
+
+      function ensureModel(content) {
+        content.stdWork = content.stdWork || {};
+        content.stdWork.dailyProcessCheck = content.stdWork.dailyProcessCheck || {};
+        var m = content.stdWork.dailyProcessCheck;
+        if (typeof m.shift !== 'string') m.shift = 'Day shift';
+        if (typeof m.supervisor !== 'string') m.supervisor = 'G.T.Ram kannan';
+        if (typeof m.month !== 'string') m.month = 'Jan-26';
+        if (typeof m.issueNo !== 'string') m.issueNo = '2';
+        if (typeof m.docNo !== 'string') m.docNo = 'CM / SW / 001';
+        if (!Array.isArray(m.colors) || m.colors.length < 2) m.colors = ['#ff3040', '#00b050'];
+
+        m.members = Array.isArray(m.members) ? m.members.slice(0) : [];
+        while (m.members.length < MEMBER_COUNT) m.members.push('');
+        m.members = m.members.slice(0, MEMBER_COUNT);
+
+        m.processes = Array.isArray(m.processes) ? m.processes.slice(0) : [];
+        while (m.processes.length < MEMBER_COUNT) m.processes.push({ plan: '', actual: '' });
+        m.processes = m.processes.slice(0, MEMBER_COUNT).map(function (p) {
+          return {
+            plan: safeStr(p && p.plan),
+            actual: safeStr(p && p.actual)
+          };
+        });
+
+        // grid[(MEMBER_COUNT*2)][31] (members × 2 rows: plan+actual), each cell = 0 none, 1 color1, 2 color2
+        var oldGrid = Array.isArray(m.grid) ? m.grid.slice(0) : [];
+        m.grid = [];
+        for (var i = 0; i < MEMBER_COUNT * 2; i++) {
+          var sourceRow = null;
+          if (oldGrid.length === MEMBER_COUNT * 2) {
+            sourceRow = oldGrid[i];
+          } else if (oldGrid.length === MEMBER_COUNT) {
+            sourceRow = oldGrid[Math.floor(i / 2)];
+          } else if (oldGrid.length === 32 && MEMBER_COUNT !== 16) {
+            // migrate from older 16-member format (32 rows) into the new size
+            sourceRow = (i < 32) ? oldGrid[i] : [];
+          } else if (oldGrid.length === 16 && MEMBER_COUNT !== 16) {
+            sourceRow = oldGrid[Math.floor(i / 2)];
+          } else {
+            sourceRow = [];
+          }
+          var r = Array.isArray(sourceRow) ? sourceRow.slice(0) : [];
+          while (r.length < 31) r.push(0);
+          m.grid.push(r.slice(0, 31).map(function (x) {
+            var n = Number(x);
+            return n === 1 || n === 2 ? n : 0;
+          }));
+        }
+
+        return content;
+      }
+
+      var content = ensureModel(loadContent());
+      var model = content.stdWork.dailyProcessCheck;
+
+      var shiftEl = document.getElementById('dpcShift');
+      var supEl = document.getElementById('dpcSupervisor');
+      var monthEl = document.getElementById('dpcMonth');
+      var issueEl = document.getElementById('dpcIssue');
+      var docEl = document.getElementById('dpcDoc');
+      var tbody = document.getElementById('dpcTbody');
+
+      shiftEl.textContent = safeStr(model.shift);
+      supEl.textContent = safeStr(model.supervisor);
+      monthEl.textContent = safeStr(model.month);
+      issueEl.textContent = safeStr(model.issueNo);
+      docEl.textContent = safeStr(model.docNo);
+
+      var colorBtns = [
+        document.getElementById('dpcColor1'),
+        document.getElementById('dpcColor2')
+      ];
+      var clearBtn = document.getElementById('dpcClear');
+
+      function applyColorButtons() {
+        colorBtns[0].style.background = model.colors[0];
+        colorBtns[1].style.background = model.colors[1];
+      }
+      applyColorButtons();
+
+      var activeColor = 1; // 1 or 2, 0 = clear
+      function setActive(n) {
+        activeColor = n;
+        colorBtns[0].classList.toggle('is-active', n === 1);
+        colorBtns[1].classList.toggle('is-active', n === 2);
+        clearBtn.classList.toggle('is-active', n === 0);
+      }
+      setActive(1);
+
+      colorBtns[0].addEventListener('click', function () { setActive(1); });
+      colorBtns[1].addEventListener('click', function () { setActive(2); });
+      clearBtn.addEventListener('click', function () { setActive(0); });
+
+      function cellClass(v) {
+        if (v === 1) return 'is-c1';
+        if (v === 2) return 'is-c2';
+        return '';
+      }
+
+      function render() {
+        tbody.innerHTML = '';
+        for (var i = 0; i < MEMBER_COUNT; i++) {
+          var sno = i + 1;
+          var member = safeStr(model.members[i]);
+          var proc = model.processes[i] || { plan: '', actual: '' };
+
+          // Row 1: PLAN
+          var trPlan = document.createElement('tr');
+          var htmlPlan = '';
+          htmlPlan += '<td class="dpc-sticky dpc-col-sno" rowspan="2">' + sno + '</td>';
+          htmlPlan += '<td class="dpc-sticky dpc-col-member" rowspan="2">' + (member || '&nbsp;') + '</td>';
+          htmlPlan += '<td class="dpc-sticky dpc-col-process" rowspan="2">' + (safeStr(proc.plan) || '&nbsp;') + '</td>';
+          htmlPlan += '<td class="dpc-sticky dpc-col-pa dpc-pa-cell">PLAN</td>';
+          for (var d1 = 0; d1 < 31; d1++) {
+            var v1 = model.grid[i * 2][d1];
+            htmlPlan += '<td class="dpc-cell ' + cellClass(v1) + '" data-row="' + (i * 2) + '" data-day="' + d1 + '"></td>';
+          }
+          trPlan.innerHTML = htmlPlan;
+          tbody.appendChild(trPlan);
+
+          // Row 2: ACTUAL
+          var trAct = document.createElement('tr');
+          var htmlAct = '';
+          htmlAct += '<td class="dpc-sticky dpc-col-pa dpc-pa-cell">ACTUAL</td>';
+          for (var d2 = 0; d2 < 31; d2++) {
+            var v2 = model.grid[i * 2 + 1][d2];
+            htmlAct += '<td class="dpc-cell ' + cellClass(v2) + '" data-row="' + (i * 2 + 1) + '" data-day="' + d2 + '"></td>';
+          }
+          trAct.innerHTML = htmlAct;
+          tbody.appendChild(trAct);
+        }
+      }
+
+      tbody.addEventListener('click', function (e) {
+        var cell = e.target && e.target.closest ? e.target.closest('.dpc-cell') : null;
+        if (!cell) return;
+        var r = Number(cell.getAttribute('data-row'));
+        var d = Number(cell.getAttribute('data-day'));
+        if (!Number.isFinite(r) || !Number.isFinite(d)) return;
+
+        // paint with selected color or clear
+        model.grid[r][d] = activeColor;
+        saveContent(content);
+        render();
+      });
+
+      // Live update from admin
+      window.addEventListener('storage', function (e) {
+        if (!e || e.key !== STORAGE_KEY) return;
+        content = ensureModel(loadContent());
+        model = content.stdWork.dailyProcessCheck;
+        shiftEl.textContent = safeStr(model.shift);
+        supEl.textContent = safeStr(model.supervisor);
+        monthEl.textContent = safeStr(model.month);
+        issueEl.textContent = safeStr(model.issueNo);
+        docEl.textContent = safeStr(model.docNo);
+        applyColorButtons();
+        render();
+      });
+
+      render();
+
+      var goProcessBtn = document.getElementById('dpcGoProcessSheet');
+      if (goProcessBtn) {
+        goProcessBtn.addEventListener('click', function () {
+          window.location.href = 'processcheck.html';
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          window.location.href = 'processcheck.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

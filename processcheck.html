@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Check Sheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pcs-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="pcs-shell">
+    <div class="pcs-frame">
+      <div class="pcs-header">
+        <div class="pcs-header-left">
+          <div class="pcs-meta-line">
+            <span>Shift:</span> <span id="pcsShift">Day shift</span>
+          </div>
+          <div class="pcs-meta-line">
+            <span>Member name:</span> <span id="pcsMember">M.ABIRAME</span>
+          </div>
+        </div>
+        <div class="pcs-header-title" id="pcsTitle">PROCESS CHECK SHEET</div>
+        <div class="pcs-header-right">
+          <div class="pcs-meta-line" style="margin-right: 70px;">
+            <span>Supervisor:</span> <span id="pcsSupervisor">G.T.Ram kannan</span>
+          </div>
+          <div class="pcs-meta-line" style="margin-right: 160px;">
+            <span>Month:</span> <span id="pcsMonth">Jan-26</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcs-slide-bar">
+        <button type="button" class="pcs-nav-btn" id="pcsPrev" aria-label="Previous sheet">&#9664;</button>
+        <div class="pcs-slide-label">SHEET <span id="pcsSlideIndex">1</span> / <span>20</span></div>
+        <button type="button" class="pcs-nav-btn" id="pcsNext" aria-label="Next sheet">&#9654;</button>
+      </div>
+
+      <div class="pcs-table-wrap">
+        <table class="pcs-table" id="pcsTable">
+          <thead>
+            <tr>
+              <th class="pcs-col-sno" rowspan="2">S.no</th>
+              <th class="pcs-col-band" rowspan="2"></th>
+              <th class="pcs-col-view">View points</th>
+              <th colspan="12" class="pcs-col-months">PROCESS AUDIT DATES</th>
+            </tr>
+            <tr>
+              <th class="pcs-col-view-sub"></th>
+              <th class="pcs-month">Apr-25</th>
+              <th class="pcs-month">May-25</th>
+              <th class="pcs-month">Jun-25</th>
+              <th class="pcs-month">Jul-25</th>
+              <th class="pcs-month">Aug-25</th>
+              <th class="pcs-month">Sep-25</th>
+              <th class="pcs-month">Oct-25</th>
+              <th class="pcs-month">Nov-25</th>
+              <th class="pcs-month">Dec-25</th>
+              <th class="pcs-month">Jan-26</th>
+              <th class="pcs-month">Feb-26</th>
+              <th class="pcs-month">Mar-26</th>
+            </tr>
+          </thead>
+          <tbody id="pcsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pcs-bottom-wrap">
+        <table class="pcs-bottom-table" id="pcsBottomTable">
+          <tbody>
+            <tr id="pcsBottomMonthRow"></tr>
+            <tr id="pcsBottomHeaderRow"></tr>
+            <tr id="pcsBottomOpRow">
+              <td class="pcs-bottom-label">Operator signature</td>
+            </tr>
+            <tr id="pcsBottomSupRow">
+              <td class="pcs-bottom-label">Supervisor initials</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pcs-footer">
+        <div>ISSUE NO : <span id="pcsIssue">2</span></div>
+        <div>DOC NO : <span id="pcsDoc">CM / SW / 002</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bi_content_v1';
+      var TOTAL_SLIDES = 20;
+
+      var defaultViewPoints = [
+        'Ensure necessary safety PPE',
+        'Follow safety rules',
+        'Ensure guard available for moving parts',
+        'Operator change pointability',
+        'Check specific gauges as per standard',
+        'Check special tools are available',
+        'Ensure position welding standard',
+        'Ensure CLERT',
+        'Ensure clamp fixture condition',
+        'Verify function of machines',
+        'Verify fixture clamp condition',
+        'Verify work instruction at station',
+        'Verify 5S of quality zone',
+        'Verify SPC follow up with time',
+        'Spare row 15',
+        'Spare row 16'
+      ];
+
+      function safeStr(v) { return typeof v === 'string' ? v : ''; }
+
+      function loadContent() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch (_) {
+          return {};
+        }
+      }
+      function saveContent(next) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+      }
+
+      function ensureModel(content) {
+        content.stdWork = content.stdWork || {};
+        content.stdWork.processCheck = content.stdWork.processCheck || {};
+        var m = content.stdWork.processCheck;
+        if (typeof m.dashDefaultV1Applied !== 'boolean') m.dashDefaultV1Applied = false;
+
+        m.slides = Array.isArray(m.slides) ? m.slides.slice(0) : [];
+        while (m.slides.length < TOTAL_SLIDES) m.slides.push(null);
+
+        m.slides = m.slides.map(function (slide, idx) {
+          if (!slide || typeof slide !== 'object') slide = {};
+          slide.shift = safeStr(slide.shift) || 'Day shift';
+          slide.member = safeStr(slide.member) || 'Member ' + (idx + 1);
+          slide.supervisor = safeStr(slide.supervisor) || 'G.T.Ram kannan';
+          slide.month = safeStr(slide.month) || 'Jan-26';
+          slide.issueNo = safeStr(slide.issueNo) || '2';
+          slide.docNo = safeStr(slide.docNo) || 'CM / SW / 002';
+          slide.processNames = Array.isArray(slide.processNames) ? slide.processNames.slice(0) : [];
+          if (!slide.processNames.length) {
+            var legacyFd = safeStr(slide.bottomHeaders && slide.bottomHeaders.fd) || 'Bracket line';
+            var legacyFv = safeStr(slide.bottomHeaders && slide.bottomHeaders.fv) || 'Final viewing';
+            for (var p = 0; p < 12; p++) slide.processNames.push(p < 6 ? legacyFd : legacyFv);
+          }
+          while (slide.processNames.length < 12) slide.processNames.push('Bracket line');
+          slide.processNames = slide.processNames.slice(0, 12);
+
+          slide.monthLabels = Array.isArray(slide.monthLabels) ? slide.monthLabels.slice(0) : [
+            'Apr-25','May-25','Jun-25','Jul-25','Aug-25','Sep-25',
+            'Oct-25','Nov-25','Dec-25','Jan-26','Feb-26','Mar-26'
+          ];
+          while (slide.monthLabels.length < 12) slide.monthLabels.push('');
+          slide.monthLabels = slide.monthLabels.slice(0, 12);
+
+          slide.values = Array.isArray(slide.values) ? slide.values.slice(0) : [];
+          while (slide.values.length < defaultViewPoints.length) slide.values.push([]);
+          slide.values = slide.values.slice(0, defaultViewPoints.length).map(function (row) {
+            var r = Array.isArray(row) ? row.slice(0) : [];
+            while (r.length < 12) r.push('-');
+            return r.slice(0, 12).map(function (x) {
+              var s = safeStr(x).toUpperCase();
+              if (s === 'YES') return 'OK';
+              if (s === 'OK') return 'OK';
+              if (s === '-' || s === '') return '-';
+              return 'NA';
+            });
+          });
+
+          slide.bottom = slide.bottom || { operator: [], supervisor: [] };
+          slide.bottom.operator = Array.isArray(slide.bottom.operator) ? slide.bottom.operator.slice(0) : [];
+          slide.bottom.supervisor = Array.isArray(slide.bottom.supervisor) ? slide.bottom.supervisor.slice(0) : [];
+          while (slide.bottom.operator.length < 12) slide.bottom.operator.push('');
+          while (slide.bottom.supervisor.length < 12) slide.bottom.supervisor.push('');
+          slide.bottom.operator = slide.bottom.operator.slice(0, 12);
+          slide.bottom.supervisor = slide.bottom.supervisor.slice(0, 12);
+
+          return slide;
+        });
+
+        // Keep viewer consistent with admin migration behavior.
+        if (!m.dashDefaultV1Applied) {
+          m.slides.forEach(function (slide) {
+            if (!slide || !Array.isArray(slide.values)) return;
+            slide.values = slide.values.map(function (row) {
+              if (!Array.isArray(row)) return row;
+              return row.map(function (v) {
+                var s = safeStr(v).toUpperCase();
+                return (s === 'NA' || s === '') ? '-' : (s === 'YES' ? 'OK' : v);
+              });
+            });
+          });
+          m.dashDefaultV1Applied = true;
+          saveContent(content);
+        }
+
+        return content;
+      }
+
+      var content = ensureModel(loadContent());
+      var model = content.stdWork.processCheck;
+      var currentSlide = 0;
+
+      var shiftEl = document.getElementById('pcsShift');
+      var memberEl = document.getElementById('pcsMember');
+      var supEl = document.getElementById('pcsSupervisor');
+      var monthEl = document.getElementById('pcsMonth');
+      var issueEl = document.getElementById('pcsIssue');
+      var docEl = document.getElementById('pcsDoc');
+      var slideIndexEl = document.getElementById('pcsSlideIndex');
+      var bodyEl = document.getElementById('pcsBody');
+      var bottomMonthRow = document.getElementById('pcsBottomMonthRow');
+      var bottomHeaderRow = document.getElementById('pcsBottomHeaderRow');
+      var bottomOpRow = document.getElementById('pcsBottomOpRow');
+      var bottomSupRow = document.getElementById('pcsBottomSupRow');
+      var prevBtn = document.getElementById('pcsPrev');
+      var nextBtn = document.getElementById('pcsNext');
+
+      function bandInfo(rowIdx) {
+        if (rowIdx === 0) return { label: 'SAFETY', span: 4 };
+        if (rowIdx === 4) return { label: 'QUALITY', span: 4 };
+        if (rowIdx === 8) return { label: 'TPM', span: 4 };
+        if (rowIdx === 12) return { label: 'STD WORK', span: 4 };
+        return null;
+      }
+
+      function renderSlide() {
+        var slide = model.slides[currentSlide];
+
+        shiftEl.textContent = safeStr(slide.shift);
+        memberEl.textContent = safeStr(slide.member);
+        supEl.textContent = safeStr(slide.supervisor);
+        monthEl.textContent = safeStr(slide.month);
+        issueEl.textContent = safeStr(slide.issueNo);
+        docEl.textContent = safeStr(slide.docNo);
+        slideIndexEl.textContent = String(currentSlide + 1);
+
+        var heads = document.querySelectorAll('.pcs-month');
+        heads.forEach(function (th, i) {
+          th.textContent = safeStr(slide.monthLabels[i] || '');
+        });
+
+        bodyEl.innerHTML = '';
+        defaultViewPoints.forEach(function (vp, rowIdx) {
+          var tr = document.createElement('tr');
+          var html = '';
+          html += '<td class="pcs-col-sno-body">' + (rowIdx + 1) + '</td>';
+          var band = bandInfo(rowIdx);
+          if (band) {
+            html += '<td class="pcs-band pcs-band-vert" rowspan="' + band.span + '">' + band.label + '</td>';
+          }
+          html += '<td class="pcs-view">' + vp + '</td>';
+          for (var m = 0; m < 12; m++) {
+            var val = slide.values[rowIdx][m];
+            var display = (val === 'OK' || val === 'NA' || val === '-') ? val : '-';
+            html += '<td class="pcs-cell">' + display + '</td>';
+          }
+          tr.innerHTML = html;
+          bodyEl.appendChild(tr);
+        });
+
+        if (bottomMonthRow) {
+          var monthRowHtml = '<td class="pcs-bottom-label">Month</td>';
+          for (var bm = 0; bm < 12; bm++) {
+            monthRowHtml += '<td class="pcs-bottom-month-cell">' + safeStr(slide.monthLabels[bm] || '') + '</td>';
+          }
+          bottomMonthRow.innerHTML = monthRowHtml;
+        }
+
+        if (bottomHeaderRow) {
+          var headerHtml = '<td class="pcs-bottom-label">Process name</td>';
+          for (var i = 0; i < 12; i++) {
+            headerHtml += '<td class="pcs-bottom-process-cell">' + safeStr(slide.processNames[i]) + '</td>';
+          }
+          bottomHeaderRow.innerHTML = headerHtml;
+        }
+
+        var opHtml = '<td class="pcs-bottom-label">Operator signature</td>';
+        var supHtml = '<td class="pcs-bottom-label">Supervisor initials</td>';
+        for (var i = 0; i < 12; i++) {
+          opHtml += '<td>' + safeStr(slide.bottom.operator[i]) + '</td>';
+          supHtml += '<td>' + safeStr(slide.bottom.supervisor[i]) + '</td>';
+        }
+        bottomOpRow.innerHTML = opHtml;
+        bottomSupRow.innerHTML = supHtml;
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentSlide === 0) {
+          window.location.href = 'dailyprocesscheck.html';
+          return;
+        }
+        currentSlide = (currentSlide + TOTAL_SLIDES - 1) % TOTAL_SLIDES;
+        renderSlide();
+      });
+      nextBtn.addEventListener('click', function () {
+        if (currentSlide === TOTAL_SLIDES - 1) {
+          window.location.href = 'dailyprocesscheck.html';
+          return;
+        }
+        currentSlide = currentSlide + 1;
+        renderSlide();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (currentSlide === 0) {
+            window.location.href = 'dailyprocesscheck.html';
+          } else {
+            prevBtn.click();
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (currentSlide === TOTAL_SLIDES - 1) {
+            window.location.href = 'dailyprocesscheck.html';
+          } else {
+            nextBtn.click();
+          }
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (!e || e.key !== STORAGE_KEY) return;
+        content = ensureModel(loadContent());
+        model = content.stdWork.processCheck;
+        renderSlide();
+      });
+
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>
+

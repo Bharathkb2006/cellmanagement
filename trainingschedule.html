@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator Training Schedule</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ts-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <main class="ts-shell">
+    <section class="ts-card" aria-label="Operator training schedule">
+      <header class="ts-header">
+        <div class="ts-meta-left">Year : <span id="tsYear">25-26</span></div>
+        <div class="ts-title">OPERATOR TRAINING SCHEDULE</div>
+        <div class="ts-meta-right">Cell: <span id="tsCell">BKT</span></div>
+      </header>
+
+      <div class="ts-table-wrap">
+        <table class="ts-table" id="tsTable">
+          <thead>
+            <tr>
+              <th>S.no</th>
+              <th>Operator Name</th>
+              <th>Training subject</th>
+              <th>Back up member planned</th>
+              <th>Responsibility</th>
+              <th>Training planned on</th>
+              <th>Operator signature</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tsTbody"></tbody>
+        </table>
+      </div>
+
+      <footer class="ts-footer">
+        <div>ISSUE NO : <span id="tsIssueNo">1</span></div>
+        <div>DOC NO : <span id="tsDocNo">CM / HD / 003</span></div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var tbody = document.getElementById('tsTbody');
+      if (!tbody) return;
+
+      function safeStr(v) { return typeof v === 'string' ? v : ''; }
+      function ensureRows(rows, len) {
+        var out = Array.isArray(rows) ? rows.slice(0) : [];
+        while (out.length < len) out.push({});
+        return out.slice(0, len);
+      }
+
+      var content = window.BIContent ? window.BIContent.load() : {};
+      var cfg = content && content.humanDev && content.humanDev.trainingSchedule ? content.humanDev.trainingSchedule : null;
+      if (!cfg || typeof cfg !== 'object') cfg = {};
+
+      document.getElementById('tsYear').textContent = safeStr(cfg.year) || '25-26';
+      document.getElementById('tsCell').textContent = safeStr(cfg.cell) || 'BKT';
+      document.getElementById('tsIssueNo').textContent = safeStr(cfg.issueNo) || '1';
+      document.getElementById('tsDocNo').textContent = safeStr(cfg.docNo) || 'CM / HD / 003';
+
+      var rows = ensureRows(cfg.rows, 12).map(function (r, idx) {
+        r = (r && typeof r === 'object') ? r : {};
+        return {
+          sno: idx + 1,
+          operatorName: safeStr(r.operatorName),
+          subject: safeStr(r.subject),
+          backup: safeStr(r.backup),
+          responsibility: safeStr(r.responsibility),
+          plannedOn: safeStr(r.plannedOn),
+          signature: safeStr(r.signature),
+          status: safeStr(r.status)
+        };
+      });
+
+      tbody.innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="ts-td-center">' + r.sno + '</td>' +
+          '<td>' + r.operatorName + '</td>' +
+          '<td>' + r.subject + '</td>' +
+          '<td>' + r.backup + '</td>' +
+          '<td>' + r.responsibility + '</td>' +
+          '<td>' + r.plannedOn + '</td>' +
+          '<td>' + r.signature + '</td>' +
+          '<td>' + r.status + '</td>';
+        tbody.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>
+

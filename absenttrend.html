@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absenteeism Trend - Daily</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="rej-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="rej-shell">
+    <div class="rej-card">
+      <div class="rej-card-header">
+        <h2 id="absTitle">ABSENTEEISM DAILY TREND</h2>
+        <div style="margin-top:6px; font-size:0.95rem; color:#444; font-weight:600;">
+          <span>Month: </span><span id="absMonth">Dec-25</span>
+          <span style="margin:0 10px;">|</span>
+          <span>Unit: </span><span id="absUnit">18/SCS</span>
+          <span style="margin:0 10px;">|</span>
+          <span>Line: </span><span id="absLine">BKT</span>
+        </div>
+        <div style="margin-top:10px; font-weight:800; letter-spacing:0.08em; color:#111;">
+          <span id="absSubtitle">SHIFT A LEAVE TREND</span>
+        </div>
+      </div>
+
+      <div class="rej-chart-wrap">
+        <div class="rej-chart-box" style="height:420px;">
+          <canvas id="absChart" aria-label="Absenteeism daily line chart"></canvas>
+        </div>
+      </div>
+
+      <table class="rej-data-table" id="absTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+            <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+            <th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-row="actual">
+            <td>Actual</td>
+            <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+            <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+            <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="acc-trend-footer">
+        <div>ISSUE NO : <span id="absIssueNo">1</span></div>
+        <div>DOC NO : <span id="absDocNo">CM / HD / 001</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var table = document.getElementById('absTable');
+      var ctx = document.getElementById('absChart');
+      if (!table || !ctx || !window.Chart) return;
+
+      function fmtCell(n) {
+        var v = Number(n);
+        if (!Number.isFinite(v) || v === 0) return '-';
+        return String(Math.round(v * 100) / 100);
+      }
+
+      function reflect(values) {
+        var row = table.querySelector('tr[data-row="actual"]');
+        if (!row) return;
+        var tds = row.querySelectorAll('td');
+        for (var i = 1; i < tds.length && i <= values.length; i++) {
+          tds[i].textContent = fmtCell(values[i - 1]);
+        }
+      }
+
+      var labels = Array.from({ length: 31 }, function (_, i) { return String(i + 1); });
+      var actual = Array.from({ length: 31 }, function () { return 0; });
+      var yMax = 100;
+
+      var content = window.BIContent ? window.BIContent.load() : {};
+      var cfg = content && content.humanDev && content.humanDev.absenteeismDaily ? content.humanDev.absenteeismDaily : null;
+      if (cfg) {
+        if (typeof cfg.title === 'string' && cfg.title) document.getElementById('absTitle').textContent = cfg.title;
+        if (typeof cfg.subtitle === 'string' && cfg.subtitle) document.getElementById('absSubtitle').textContent = cfg.subtitle;
+        if (typeof cfg.month === 'string') document.getElementById('absMonth').textContent = cfg.month;
+        if (typeof cfg.unit === 'string') document.getElementById('absUnit').textContent = cfg.unit;
+        if (typeof cfg.line === 'string') document.getElementById('absLine').textContent = cfg.line;
+        if (typeof cfg.issueNo === 'string') document.getElementById('absIssueNo').textContent = cfg.issueNo;
+        if (typeof cfg.docNo === 'string') document.getElementById('absDocNo').textContent = cfg.docNo;
+        yMax = Number(cfg.yMax);
+        if (!Number.isFinite(yMax) || yMax <= 0) yMax = 100;
+        if (Array.isArray(cfg.actual) && cfg.actual.length === 31) {
+          actual = cfg.actual.map(function (v) { var n = Number(v); return Number.isFinite(n) ? n : 0; });
+        }
+      }
+
+      reflect(actual);
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Actual',
+              data: actual,
+              borderColor: '#ff00ff',
+              backgroundColor: '#ff00ff',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#ff00ff',
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 0 },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: '#e4e8f0' }, ticks: { font: { size: 10 } } },
+            y: {
+              beginAtZero: true,
+              suggestedMax: yMax,
+              max: yMax,
+              ticks: { stepSize: Math.max(5, Math.ceil(yMax / 10)), font: { size: 10 } },
+              grid: { color: '#e4e8f0' },
+              border: { display: true, color: '#e4e8f0' }
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

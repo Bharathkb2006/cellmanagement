@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Rejection Trend</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="rej-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="rej-shell">
+    <div class="rej-card">
+      <div class="rej-card-header">
+        <h2 id="rejDailyTitle">Daily Rejection Trend</h2>
+      </div>
+      <div class="rej-chart-wrap">
+        <div class="rej-chart-box">
+          <canvas id="dailyRejectionChart" aria-label="Daily rejection line chart"></canvas>
+        </div>
+      </div>
+
+      <table class="rej-data-table" id="dailyRejectionTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th>
+            <th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-row="target">
+            <td>Target</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+          </tr>
+          <tr data-row="actual">
+            <td>Actual</td>
+            <td>0</td><td>1</td><td>0</td><td>2</td><td>1</td><td>0</td><td>0</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var table = document.getElementById('dailyRejectionTable');
+      var ctx = document.getElementById('dailyRejectionChart');
+      if (!table || !ctx || !window.Chart) return;
+
+      function rowData(key) {
+        var row = table.querySelector('tr[data-row="' + key + '"]');
+        if (!row) return [];
+        return Array.prototype.slice.call(row.querySelectorAll('td')).slice(1).map(function (td) {
+          var v = parseFloat((td.textContent || '').trim());
+          return isNaN(v) ? 0 : v;
+        });
+      }
+
+      var labels = Array.prototype.slice.call(table.querySelectorAll('thead th')).slice(1).map(function (th) {
+        return (th.textContent || '').trim();
+      });
+
+      var tgt = rowData('target');
+      var act = rowData('actual');
+
+      var content = window.BIContent ? window.BIContent.load() : {};
+      var cfg = content && content.quality && content.quality.dailyRejection ? content.quality.dailyRejection : null;
+      var yMax = null;
+      if (cfg) {
+        if (typeof cfg.title === 'string' && cfg.title) {
+          var tEl = document.getElementById('rejDailyTitle');
+          if (tEl) tEl.textContent = cfg.title;
+        }
+        if (Array.isArray(cfg.target) && cfg.target.length === 14) tgt = cfg.target.map(function (v) { var n = Number(v); return Number.isFinite(n) ? n : 0; });
+        if (Array.isArray(cfg.actual) && cfg.actual.length === 14) act = cfg.actual.map(function (v) { var n = Number(v); return Number.isFinite(n) ? n : 0; });
+        yMax = Number(cfg.yMax);
+        if (!Number.isFinite(yMax) || yMax <= 0) yMax = null;
+
+        // reflect values in table
+        function reflect(rowKey, values) {
+          var row = table.querySelector('tr[data-row="' + rowKey + '"]');
+          if (!row) return;
+          var tds = row.querySelectorAll('td');
+          for (var i = 1; i < tds.length && i <= values.length; i++) {
+            tds[i].textContent = String(values[i - 1]);
+          }
+        }
+        reflect('target', tgt);
+        reflect('actual', act);
+      }
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Target',
+              data: tgt,
+              borderColor: '#f6a623',
+              backgroundColor: '#f6a623',
+              pointRadius: 4,
+              borderWidth: 2,
+              tension: 0
+            },
+            {
+              label: 'Actual',
+              data: act,
+              borderColor: '#0050c8',
+              backgroundColor: '#0050c8',
+              pointRadius: 4,
+              borderWidth: 2,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 0 },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: {
+                usePointStyle: true,
+                boxWidth: 10,
+                boxHeight: 10,
+                padding: 8
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#e4e8f0' }
+            },
+            y: {
+              beginAtZero: true,
+              max: yMax || undefined,
+              suggestedMax: yMax || undefined,
+              ticks: { stepSize: yMax ? Math.max(1, Math.ceil(yMax / 5)) : 1 },
+              grid: { color: '#e4e8f0' },
+              border: { display: true, color: '#e4e8f0' }
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

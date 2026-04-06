@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator Skill Matrix</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="kaizen-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="full-shell">
+    <div>
+      <div class="full-frame">
+        <img id="operatorSkillImage" class="full-img" src="" alt="Operator Skill Matrix" />
+        <div class="full-fallback" id="operatorSkillFallback">
+          OPERATOR SKILL MATRIX
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var img = document.getElementById('operatorSkillImage');
+      var fallback = document.getElementById('operatorSkillFallback');
+      if (!img || !fallback) return;
+
+      function setFallbackVisible(isVisible) {
+        fallback.style.display = isVisible ? 'grid' : 'none';
+      }
+
+      var content = window.BIContent ? window.BIContent.load() : {};
+      var hasStored = Boolean(content && content.assets && content.assets.operatorSkillMatrixStored);
+      if (!hasStored || !window.BIContent) {
+        setFallbackVisible(true);
+        return;
+      }
+
+      window.BIContent.getMediaFile('operatorSkillMatrix').then(function (file) {
+        if (!file) {
+          setFallbackVisible(true);
+          return;
+        }
+        var url = window.BIContent.setObjectUrlFor('operatorSkillMatrix', file);
+        if (!url) {
+          setFallbackVisible(true);
+          return;
+        }
+        img.src = url;
+        setFallbackVisible(false);
+      });
+    })();
+  </script>
+</body>
+</html>
+

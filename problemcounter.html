@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Countermeasure Sheet</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pc-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="pc-shell">
+    <div class="pc-frame">
+      <div class="pc-header">
+        <div class="pc-title" id="pcTitle">PROBLEM COUNTERMEASURE SHEET</div>
+        <table class="pc-meta-table" aria-label="Problem countermeasure meta">
+          <tr>
+            <th>Unit</th>
+            <td id="pcUnit">18/SCS</td>
+          </tr>
+          <tr>
+            <th>Cell</th>
+            <td id="pcCell">BKT</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="pc-table-wrap">
+        <table class="pc-table" id="pcTable">
+        <thead>
+          <tr>
+            <th class="pc-col-sno">S.no</th>
+            <th>Defect details</th>
+            <th>Root cause</th>
+            <th>Countermeasure idea</th>
+            <th class="pc-col-resp">Resp.</th>
+            <th class="pc-col-target">Target date</th>
+            <th class="pc-col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="pcTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pc-footer">
+        <div>ISSUE NO : <span id="pcIssueNo">1</span></div>
+        <div>DOC NO: <span id="pcDocNo">CM / Q / 003</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (!window.BIContent) return;
+      var content = window.BIContent.load();
+      var cfg = content && content.quality && content.quality.problemCounter ? content.quality.problemCounter : null;
+      if (!cfg) return;
+
+      var unitEl = document.getElementById('pcUnit');
+      var cellEl = document.getElementById('pcCell');
+      var issueEl = document.getElementById('pcIssueNo');
+      var docEl = document.getElementById('pcDocNo');
+      if (unitEl && typeof cfg.unit === 'string') unitEl.textContent = cfg.unit;
+      if (cellEl && typeof cfg.cell === 'string') cellEl.textContent = cfg.cell;
+      if (issueEl && typeof cfg.issueNo === 'string') issueEl.textContent = cfg.issueNo;
+      if (docEl && typeof cfg.docNo === 'string') docEl.textContent = cfg.docNo;
+
+      var tbody = document.getElementById('pcTbody');
+      if (!tbody) return;
+      var rows = Array.isArray(cfg.rows) ? cfg.rows.slice(0, 8) : [];
+      while (rows.length < 8) rows.push({});
+
+      tbody.innerHTML = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        function td(text) {
+          var cell = document.createElement('td');
+          cell.textContent = text || '';
+          return cell;
+        }
+        var c1 = document.createElement('td');
+        c1.textContent = r.sno || '';
+        tr.appendChild(c1);
+        tr.appendChild(td(r.defect));
+        tr.appendChild(td(r.root));
+        tr.appendChild(td(r.idea));
+        tr.appendChild(td(r.resp));
+        tr.appendChild(td(r.targetDate));
+        tr.appendChild(td(r.status));
+        tbody.appendChild(tr);
+      });
+    })();
+  </script>
+</body>
+</html>
+

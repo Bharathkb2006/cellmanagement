@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gap Analysis - Action Plan Sheet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gap-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="gap-shell">
+    <div class="gap-frame">
+      <!-- Header row -->
+      <div class="gap-header-row">
+        <div class="gap-header-cell">
+          <div>Month</div>
+          <table class="gap-meta-table">
+            <tr>
+              <td id="gapMonth">Jan-25</td>
+            </tr>
+          </table>
+        </div>
+        <div class="gap-header-cell">
+          <div class="gap-header-title" id="gapTitle">GAP ANALYSIS - ACTION PLAN SHEET</div>
+        </div>
+        <div class="gap-header-cell" style="margin-right: 90px;">
+          <table class="gap-meta-table">
+            <tr>
+              <th>Cell / Area</th>
+              <td id="gapCell">BKT</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sheet navigation bar -->
+      <div class="gap-sheet-bar">
+        <button type="button" class="gap-nav-btn" id="gapPrevBtn" aria-label="Previous gap sheet">&#9664;</button>
+        <div class="gap-sheet-label">
+          SHEET <span id="gapSheetIndex">1</span> / <span id="gapSheetTotal">6</span>
+        </div>
+        <button type="button" class="gap-nav-btn" id="gapNextBtn" aria-label="Next gap sheet">&#9654;</button>
+      </div>
+
+      <!-- Main table -->
+      <div class="gap-table-wrap">
+        <table class="gap-table" id="gapTable">
+          <colgroup>
+            <col class="gap-col-sno">
+            <col class="gap-col-date">
+            <col class="gap-col-shift">
+            <col class="gap-col-success">
+            <col class="gap-col-reason">
+            <col class="gap-col-action">
+            <col class="gap-col-resp">
+            <col class="gap-col-target">
+            <col class="gap-col-status">
+            <col class="gap-col-att">
+            <col class="gap-col-att">
+            <col class="gap-col-att">
+            <col class="gap-col-att">
+          </colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2">S.no</th>
+              <th rowspan="2">Date</th>
+              <th rowspan="2">Shift</th>
+              <th rowspan="2">Shift<br>Success Rate (%)</th>
+              <th rowspan="2">Reason</th>
+              <th rowspan="2">Action</th>
+              <th rowspan="2">Responsibility</th>
+              <th rowspan="2">Target Date</th>
+              <th rowspan="2">Status</th>
+              <th colspan="4">Attendance</th>
+            </tr>
+            <tr>
+              <th>T</th>
+              <th>M</th>
+              <th>P</th>
+              <th>Q</th>
+            </tr>
+          </thead>
+          <tbody id="gapTableBody">
+            <!-- Filled by JS: 50 rows (5 S.no, each 5 Shift A + 5 Shift B) -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gap-footer">
+        <div>ISSUE NO : <span id="gapIssueNo">1</span></div>
+        <div>DOC NO : <span id="gapDocNo">CM / P / 001</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bi_content_v1';
+      var TOTAL_SHEETS = 6;
+
+      function safeStr(v) { return typeof v === 'string' ? v : ''; }
+
+      function loadContent() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveContent(next) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (_) {
+          // ignore write errors on this viewer page
+        }
+      }
+
+      function ensureSheets(obj) {
+        obj.production = obj.production || {};
+        obj.production.gapAnalysis = obj.production.gapAnalysis || {};
+        var ga = obj.production.gapAnalysis;
+        ga.sheets = Array.isArray(ga.sheets) ? ga.sheets.slice(0) : [];
+        while (ga.sheets.length < TOTAL_SHEETS) {
+          ga.sheets.push(null);
+        }
+        ga.sheets = ga.sheets.map(function (sheet, idx) {
+          if (!sheet || typeof sheet !== 'object') {
+            return {
+              name: 'Sheet ' + (idx + 1),
+              rows: []
+            };
+          }
+          sheet.rows = Array.isArray(sheet.rows) ? sheet.rows.slice(0) : [];
+          return sheet;
+        });
+        if (typeof ga.month !== 'string') ga.month = 'Jan-25';
+        if (typeof ga.cell !== 'string') ga.cell = 'BKT';
+        if (typeof ga.issueNo !== 'string') ga.issueNo = '1';
+        if (typeof ga.docNo !== 'string') ga.docNo = 'CM / P / 001';
+        return obj;
+      }
+
+      function ensureRows(sheet, desiredLen) {
+        // Stable shape: N rows (each S.no group = 10 rows: Shift A 5 + Shift B 5)
+        var len = Number(desiredLen);
+        if (!Number.isFinite(len) || len <= 0) len = 50;
+        // Serial numbering continues across sheets:
+        // Sheet 1 => 1-5, Sheet 2 => 6-10, ...
+        var serialOffset = currentSheet * 5;
+        var out = Array.isArray(sheet.rows) ? sheet.rows.slice(0) : [];
+        while (out.length < len) {
+          var idx = out.length;
+          var group = Math.floor(idx / 10); // 0–4 => S.no 1–5
+          var lineInGroup = idx % 10;       // 0–9
+          out.push({
+            sno: serialOffset + group + 1,
+            date: '',
+            success: '',
+            // For each S.no: first 5 lines Shift A, next 5 lines Shift B
+            shift: lineInGroup < 5 ? 'A' : 'B',
+            reason: '',
+            action: '',
+            resp: '',
+            target: '',
+            status: '',
+            attT: false,
+            attM: false,
+            attP: false,
+            attQ: false
+          });
+        }
+        sheet.rows = out.slice(0, len);
+        return sheet;
+      }
+
+      var state = ensureSheets(loadContent());
+      var ga = state.production.gapAnalysis;
+
+      var monthEl = document.getElementById('gapMonth');
+      var titleEl = document.getElementById('gapTitle');
+      var cellEl = document.getElementById('gapCell');
+      var issueEl = document.getElementById('gapIssueNo');
+      var docEl = document.getElementById('gapDocNo');
+      var sheetIndexEl = document.getElementById('gapSheetIndex');
+      var sheetTotalEl = document.getElementById('gapSheetTotal');
+      var tableBody = document.getElementById('gapTableBody');
+      var prevBtn = document.getElementById('gapPrevBtn');
+      var nextBtn = document.getElementById('gapNextBtn');
+
+      var currentSheet = 0; // 0-based
+
+      sheetTotalEl.textContent = String(TOTAL_SHEETS);
+      monthEl.textContent = safeStr(ga.month);
+      cellEl.textContent = safeStr(ga.cell);
+      issueEl.textContent = safeStr(ga.issueNo);
+      docEl.textContent = safeStr(ga.docNo);
+
+      function getPlanVsActualSuccessRate(shiftKey, dayNumber) {
+        try {
+          if (!dayNumber) return '';
+          var content = loadContent();
+          var p = content && content.production ? content.production : null;
+          if (!p) return '';
+          var cfg = null;
+          if (p.planVsActualShifts && typeof p.planVsActualShifts === 'object') {
+            cfg = p.planVsActualShifts[shiftKey] || null;
+          } else if (p.planVsActual) {
+            cfg = p.planVsActual;
+          }
+          if (!cfg || !Array.isArray(cfg.rows)) return '';
+          var sr = cfg.rows.find(function (r) { return r && r.key === 'successRate'; });
+          if (!sr || !Array.isArray(sr.values)) return '';
+          var v = Number(sr.values[dayNumber - 1]);
+          if (!Number.isFinite(v) || v === 0) return '';
+          return String(Math.round(v));
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function renderSheet() {
+        var desiredLen = (currentSheet === 5) ? 60 : 50; // Sheet 6: add one more S.no group
+        var sheet = ensureRows(ga.sheets[currentSheet], desiredLen);
+        ga.sheets[currentSheet] = sheet;
+
+        sheetIndexEl.textContent = String(currentSheet + 1);
+        // Fixed heading for all slides
+        titleEl.textContent = 'GAP ANALYSIS - ACTION PLAN SHEET';
+
+        tableBody.innerHTML = '';
+        sheet.rows.forEach(function (row, idx) {
+          var tr = document.createElement('tr');
+          if (idx > 0 && idx % 10 === 0) tr.classList.add('gap-sno-sep'); // between S.no groups
+          if (idx % 10 === 5) tr.classList.add('gap-shift-sep'); // between A and B inside a group
+
+          // Build cells with rowspans (no repetition)
+          var html = '';
+
+          // S.no shown only once per 10 lines
+          if (idx % 10 === 0) {
+            var snoVal = row.sno || (Math.floor(idx / 10) + 1);
+            html += '<td class="gap-sno-cell" rowspan="10">' + snoVal + '</td>';
+          }
+
+          // Date one per shift (rowspan=5)
+          var lineInGroup = idx % 10;
+          if (lineInGroup === 0 || lineInGroup === 5) {
+            html += '<td rowspan="5"><div class="gap-cell-text">' + safeStr(row.date) + '</div></td>';
+          }
+
+          // Shift shown only once per 5 lines (rowspan=5)
+          if (idx % 10 === 0) {
+            html += '<td class="gap-shift-cell gap-shift-cell--label" rowspan="5"><center>SHIFT A</center></td>';
+          } else if (idx % 10 === 5) {
+            html += '<td class="gap-shift-cell gap-shift-cell--label" rowspan="5"><center>SHIFT B</center></td>';
+          }
+
+          // Success rate one per shift (rowspan=5) computed from Plan vs Actual using Day = S.no
+          if (lineInGroup === 0 || lineInGroup === 5) {
+            var snoVal = row.sno || (Math.floor(idx / 10) + 1);
+            var shiftKey = (lineInGroup === 5) ? 'B' : 'A';
+            var computedSr = getPlanVsActualSuccessRate(shiftKey, Number(snoVal));
+            var displaySr = computedSr || safeStr(row.success);
+            html += '<td rowspan="5"><div class="gap-cell-text">' + displaySr + '</div></td>';
+          }
+
+          html += '<td><div class="gap-cell-text">' + safeStr(row.reason) + '</div></td>';
+          html += '<td><div class="gap-cell-text">' + safeStr(row.action) + '</div></td>';
+          html += '<td><div class="gap-cell-text">' + safeStr(row.resp) + '</div></td>';
+          html += '<td><div class="gap-cell-text">' + safeStr(row.target) + '</div></td>';
+          html += '<td><div class="gap-cell-text">' + safeStr(row.status) + '</div></td>';
+          html += '<td class="gap-att-cell"><span class="gap-att-tick ' + (row.attT ? 'is-on' : '') + '">' + (row.attT ? '&#10003;' : '') + '</span></td>';
+          html += '<td class="gap-att-cell"><span class="gap-att-tick ' + (row.attM ? 'is-on' : '') + '">' + (row.attM ? '&#10003;' : '') + '</span></td>';
+          html += '<td class="gap-att-cell"><span class="gap-att-tick ' + (row.attP ? 'is-on' : '') + '">' + (row.attP ? '&#10003;' : '') + '</span></td>';
+          html += '<td class="gap-att-cell"><span class="gap-att-tick ' + (row.attQ ? 'is-on' : '') + '">' + (row.attQ ? '&#10003;' : '') + '</span></td>';
+
+          tr.innerHTML = html;
+          tableBody.appendChild(tr);
+        });
+      }
+
+      // Frontend is display-only; edits happen in Admin Dashboard.
+
+      prevBtn.addEventListener('click', function () {
+        currentSheet = (currentSheet + TOTAL_SHEETS - 1) % TOTAL_SHEETS;
+        renderSheet();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        currentSheet = (currentSheet + 1) % TOTAL_SHEETS;
+        renderSheet();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevBtn && prevBtn.click();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextBtn && nextBtn.click();
+        }
+      });
+
+      // Live update from Admin tab
+      window.addEventListener('storage', function (e) {
+        if (!e || e.key !== STORAGE_KEY) return;
+        state = ensureSheets(loadContent());
+        ga = state.production.gapAnalysis;
+        monthEl.textContent = safeStr(ga.month);
+        cellEl.textContent = safeStr(ga.cell);
+        issueEl.textContent = safeStr(ga.issueNo);
+        docEl.textContent = safeStr(ga.docNo);
+        renderSheet();
+      });
+
+      renderSheet();
+    })();
+  </script>
+</body>
+</html>
+

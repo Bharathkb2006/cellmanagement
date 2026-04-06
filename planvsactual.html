@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan vs Actual Trend</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="pva-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <main class="pva-shell" id="pvaMain">
+    <section class="pva-sheet" aria-label="Plan vs Actual sheet">
+      <header class="pva-topbar">
+        <div class="pva-meta-left">
+          <div class="pva-meta-line">
+            <span class="pva-meta-k">Month</span>
+            <span class="pva-meta-v" id="pvaMonth">JAN-2026</span>
+          </div>
+          <div class="pva-meta-line">
+            <span class="pva-meta-k">Shift</span>
+            <span class="pva-meta-v" id="pvaShift">DAY SHIFT</span>
+          </div>
+        </div>
+
+        <div class="pva-title">
+          <h1 class="pva-h1">DAILY PLAN Vs ACTUAL</h1>
+        </div>
+
+        <div class="pva-meta-right">
+          <div class="pva-meta-line">
+            <span class="pva-meta-k">Unit</span>
+            <span class="pva-meta-v" id="pvaUnit">18 / SCS</span>
+          </div>
+          <div class="pva-meta-line">
+            <span class="pva-meta-k">Cell</span>
+            <span class="pva-meta-v" id="pvaCell">BAL</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="pva-charts">
+        <div class="pva-chart-block">
+          <div class="pva-chart-title">PRODUCTION - PLAN vs ACTUAL</div>
+          <div class="pva-chart-canvas">
+            <canvas id="pvaProductionChart" aria-label="Production plan vs actual chart"></canvas>
+          </div>
+        </div>
+
+        <div class="pva-chart-block">
+          <div class="pva-chart-title">DOWNTIME DETAILS</div>
+          <div class="pva-chart-canvas">
+            <canvas id="pvaDowntimeChart" aria-label="Downtime details chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="pva-table-wrap" aria-label="Plan vs Actual data table">
+        <table class="pva-table" id="pvaTable">
+          <thead id="pvaThead"></thead>
+          <tbody id="pvaTbody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <script src="page-content.js"></script>
+  <script src="planvsactual.js"></script>
+</body>
+</html>
+

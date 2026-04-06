@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accident Trend - Monthly</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="rej-page-body">
+  <a href="index.html" class="s-back-btn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="rej-shell">
+    <div class="rej-card">
+      <div class="rej-card-header">
+        <h2 id="trendTitle">Accident Trend - Monthly</h2>
+        <div style="margin-top:6px; font-size:0.95rem; color:#444; font-weight:600;">
+          <span>Year: </span><span id="trendYear">25-26</span>
+          <span style="margin:0 10px;">|</span>
+          <span>Unit: </span><span id="trendUnit">18/SCS</span>
+          <span style="margin:0 10px;">|</span>
+          <span>Cell: </span><span id="trendCell">ALL LINES</span>
+        </div>
+      </div>
+
+      <div class="rej-chart-wrap">
+        <div class="rej-chart-box" style="height:420px;">
+          <canvas id="accTrendChart" aria-label="Accident trend monthly line chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Month data table (Target / Actual) -->
+      <table class="rej-data-table" id="trendMonthTable">
+        <thead>
+          <tr>
+            <th>Months</th>
+            <th>Apr</th>
+            <th>May</th>
+            <th>Jun</th>
+            <th>Jul</th>
+            <th>Aug</th>
+            <th>Sep</th>
+            <th>Oct</th>
+            <th>Nov</th>
+            <th>Dec</th>
+            <th>Jan</th>
+            <th>Feb</th>
+            <th>Mar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-row="actual">
+            <td>Actual</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="acc-trend-footer">
+        <div>ISSUE NO : <span id="trendIssueNo">1</span></div>
+        <div>DOC NO : <span id="trendDocNo">CM / S / 002</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var table = document.getElementById('trendMonthTable');
+      var ctx = document.getElementById('accTrendChart');
+      if (!table || !ctx || !window.Chart) return;
+
+      function readRow(selector) {
+        var row = table.querySelector('tr[data-row="' + selector + '"]');
+        if (!row) return [];
+        var cells = Array.prototype.slice.call(row.querySelectorAll('td')).slice(1);
+        return cells.map(function (cell) {
+          var v = parseFloat(String(cell.textContent || '').trim());
+          return isNaN(v) ? 0 : v;
+        });
+      }
+
+      var labels = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+      var actual = readRow('actual');
+
+      // Apply admin-configured meta + data if available
+      var content = window.BIContent ? window.BIContent.load() : {};
+      var cfg = content && content.safety && content.safety.accidentTrend ? content.safety.accidentTrend : null;
+      var yMax = 5;
+      if (cfg) {
+        if (typeof cfg.title === 'string' && cfg.title) {
+          var tEl = document.getElementById('trendTitle');
+          if (tEl) tEl.textContent = cfg.title;
+        }
+        if (typeof cfg.year === 'string') {
+          var yEl = document.getElementById('trendYear');
+          if (yEl) yEl.textContent = cfg.year;
+        }
+        if (typeof cfg.unit === 'string') {
+          var uEl = document.getElementById('trendUnit');
+          if (uEl) uEl.textContent = cfg.unit;
+        }
+        if (typeof cfg.cell === 'string') {
+          var cEl = document.getElementById('trendCell');
+          if (cEl) cEl.textContent = cfg.cell;
+        }
+        if (typeof cfg.issueNo === 'string') {
+          var iEl = document.getElementById('trendIssueNo');
+          if (iEl) iEl.textContent = cfg.issueNo;
+        }
+        if (typeof cfg.docNo === 'string') {
+          var dEl = document.getElementById('trendDocNo');
+          if (dEl) dEl.textContent = cfg.docNo;
+        }
+        if (Array.isArray(cfg.actual) && cfg.actual.length === 12) {
+          actual = cfg.actual.map(function (v) {
+            var n = Number(v);
+            return Number.isFinite(n) ? n : 0;
+          });
+          // also reflect in table
+          var row = table.querySelector('tr[data-row="actual"]');
+          if (row) {
+            var tds = row.querySelectorAll('td');
+            for (var k = 1; k < tds.length && k <= 12; k++) {
+              tds[k].textContent = String(actual[k - 1]);
+            }
+          }
+        }
+        yMax = Number(cfg.yMax);
+        if (!Number.isFinite(yMax) || yMax <= 0) yMax = 5;
+      }
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Actual',
+              data: actual,
+              borderColor: '#0050c8',
+              backgroundColor: '#0050c8',
+              borderWidth: 2,
+              pointRadius: 4,
+              pointBackgroundColor: '#0050c8',
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: 0 },
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              grid: { color: '#e4e8f0' },
+              ticks: { font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: yMax,
+              max: yMax,
+              ticks: {
+                // at least 5 splits between 0 and range
+                stepSize: Math.max(1, Math.ceil(yMax / 5)),
+                font: { size: 11 }
+              },
+              grid: {
+                color: '#e4e8f0'
+              },
+              border: {
+                display: true,
+                color: '#e4e8f0'
+              }
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-page-body">
+  <header class="admin-header">
+    <div class="admin-title">
+      <h1>Admin Dashboard</h1>
+      <p>Admin area.</p>
+    </div>
+    <div class="admin-actions">
+      <button class="admin-secondary-btn" id="clearStorageBtn" type="button">Clear Media Storage</button>
+      <button class="admin-secondary-btn" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-dashboard">
+    <section class="admin-section" id="safetyAccidentMonitorAdmin">
+      <h2>Safety - Accident Monitoring (Daily)</h2>
+     
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">
+            Month
+            <input id="safetyMonitorMonth" type="text" placeholder="Feb-26" />
+          </label>
+          <label class="admin-field">
+            Title
+            <input id="safetyMonitorTitle" type="text" placeholder="ACCIDENT MONITORING - DAILY" />
+          </label>
+          <label class="admin-field">
+            Unit
+            <input id="safetyMonitorUnit" type="text" placeholder="18/SCS" />
+          </label>
+          <label class="admin-field">
+            Cell
+            <input id="safetyMonitorCell" type="text" placeholder="B.K.T" />
+          </label>
+          <label class="admin-field">
+            Issue No
+            <input id="safetyMonitorIssue" type="text" placeholder="2" />
+          </label>
+          <label class="admin-field">
+            Doc No
+            <input id="safetyMonitorDoc" type="text" placeholder="CM / S / 001" />
+          </label>
+        </div>
+
+        <div class="zone-admin-table-wrap">
+          <table class="admin-table" id="safetyMonitorTableAdmin">
+            <thead>
+              <tr>
+                <th>S.no</th><th>Date</th><th>Shift</th><th>Accident details</th><th>Counter measure</th><th>Resp.</th><th>Tgt. Date</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="safetyMonitorTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="safetyMonitorSave" type="button">Save</button>
+          <span id="safetyMonitorStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="safetyAccidentTrendAdmin">
+      <h2>Safety - Accident Trend (Monthly)</h2>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">
+            Title
+            <input id="safetyTrendTitle" type="text" placeholder="Accident Trend - Monthly" />
+          </label>
+          <label class="admin-field">
+            Year
+            <input id="safetyTrendYear" type="text" placeholder="25-26" />
+          </label>
+          <label class="admin-field">
+            Unit
+            <input id="safetyTrendUnit" type="text" placeholder="18/SCS" />
+          </label>
+          <label class="admin-field">
+            Cell
+            <input id="safetyTrendCell" type="text" placeholder="ALL LINES" />
+          </label>
+          <label class="admin-field">
+            Y max (range)
+            <input id="safetyTrendYMax" type="number" min="1" step="1" placeholder="5" />
+          </label>
+          <label class="admin-field">
+            Issue No
+            <input id="safetyTrendIssue" type="text" placeholder="1" />
+          </label>
+          <label class="admin-field">
+            Doc No
+            <input id="safetyTrendDoc" type="text" placeholder="CM / S / 002" />
+          </label>
+        </div>
+
+        <div class="zone-admin-table-wrap">
+          <table class="admin-table" id="safetyTrendDataTableAdmin">
+            <thead>
+              <tr>
+                <th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="safetyTrendDataRow"></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="safetyTrendSave" type="button">Save</button>
+          <button class="admin-secondary-btn" id="safetyTrendReset" type="button">Reset Graph</button>
+          <span id="safetyTrendStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="kaizenAdmin">
+      <h2>Safety - Kaizen Image</h2>
+      <p class="admin-note">Upload 1920×1080 image</p>
+      <div class="admin-form">
+        <label class="admin-field">
+          Kaizen image
+          <input id="kaizenUpload" type="file" accept="image/*" />
+        </label>
+        <div class="admin-actions">
+          <button class="admin-primary-btn admin-save is-hidden" id="kaizenSave" type="button" disabled>Save</button>
+          <span id="kaizenStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="qualityRejectionAdmin">
+      <h2>Quality - Rejection Graphs</h2>
+     
+
+      <div class="admin-form">
+        <h3 class="admin-subtitle-h3">Daily Rejection</h3>
+        <div class="admin-grid">
+          <label class="admin-field">Title <input id="qDailyTitle" type="text" placeholder="Daily Rejection Trend" /></label>
+          <label class="admin-field">Y max <input id="qDailyYMax" type="number" min="1" step="1" placeholder="5" /></label>
+        </div>
+        <div class="zone-admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Day 1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr></thead>
+            <tbody>
+              <tr id="qDailyTargetRow"></tr>
+              <tr id="qDailyActualRow"></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="admin-subtitle-h3" style="margin-top:18px">Monthly Rejection</h3>
+        <div class="admin-grid">
+          <label class="admin-field">Title <input id="qMonthlyTitle" type="text" placeholder="Monthly Rejection Trend" /></label>
+          <label class="admin-field">Y max <input id="qMonthlyYMax" type="number" min="1" step="1" placeholder="5" /></label>
+        </div>
+        <div class="zone-admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th></tr></thead>
+            <tbody>
+              <tr id="qMonthlyTargetRow"></tr>
+              <tr id="qMonthlyActualRow"></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="qualityRejectionSave" type="button">Save</button>
+          <button class="admin-secondary-btn" id="qDailyReset" type="button">Reset Daily Graph</button>
+          <button class="admin-secondary-btn" id="qMonthlyReset" type="button">Reset Monthly Graph</button>
+          <span id="qualityRejectionStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="qualityProblemCounterAdmin">
+      <h2>Quality - Problem Counter measure Sheet</h2>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Unit <input id="pcAdminUnit" type="text" placeholder="18/SCS" /></label>
+          <label class="admin-field">Cell <input id="pcAdminCell" type="text" placeholder="BKT" /></label>
+          <label class="admin-field">Issue No <input id="pcAdminIssue" type="text" placeholder="1" /></label>
+          <label class="admin-field">Doc No <input id="pcAdminDoc" type="text" placeholder="CM / Q / 003" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap">
+          <table class="admin-table" id="pcAdminTable">
+            <thead>
+              <tr>
+                <th>S.no</th><th>Defect details</th><th>Root cause</th><th>Countermeasure idea</th><th>Resp.</th><th>Target date</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="pcAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="pcAdminSave" type="button">Save</button>
+          <span id="pcAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="gapAnalysisAdmin">
+      <h2>Production - Gap Analysis Sheets</h2>
+      <p class="admin-note">Configure 6 gap analysis sheets.</p>
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">
+            Month
+            <input id="gapAdminMonth" type="text" placeholder="Jan-25" />
+          </label>
+          <label class="admin-field">
+            Cell / Area
+            <input id="gapAdminCell" type="text" placeholder="BKT" />
+          </label>
+          <label class="admin-field">
+            Issue No
+            <input id="gapAdminIssue" type="text" placeholder="1" />
+          </label>
+          <label class="admin-field">
+            Doc No
+            <input id="gapAdminDoc" type="text" placeholder="CM / P / 001" />
+          </label>
+          <label class="admin-field">
+            Current Sheet (1–6)
+            <input id="gapAdminSheetIndex" type="number" min="1" max="6" value="1" />
+          </label>
+          <label class="admin-field">
+            Sheet Title
+            <input id="gapAdminSheetTitle" type="text" placeholder="Gap Analysis - Line 1" />
+          </label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="gapAdminTableWrap">
+          <table class="admin-table" id="gapAdminTable">
+            <thead>
+              <tr>
+                <th rowspan="2">S.no</th>
+                <th rowspan="2">Date</th>
+                <th rowspan="2">Shift / Success Rate (%)</th>
+                <th rowspan="2">Reason</th>
+                <th rowspan="2">Action</th>
+                <th rowspan="2">Responsibility</th>
+                <th rowspan="2">Target Date</th>
+                <th rowspan="2">Status</th>
+                <th colspan="4">Attendance (T / M / P / Q)</th>
+              </tr>
+              <tr>
+                <th>T</th>
+                <th>M</th>
+                <th>P</th>
+                <th>Q</th>
+              </tr>
+            </thead>
+            <tbody id="gapAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="gapAdminSave" type="button">Save</button>
+          <span id="gapAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="planVsActualAdmin">
+      <h2>Production - Plan vs Actual (Daily)</h2>
+      <p class="admin-note">Enter downtime in <b>minutes</b>. Frontend will show <b>hours</b> and compute totals automatically.</p>
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Month <input id="pvaAdminMonth" type="text" placeholder="Jan-26" /></label>
+          <label class="admin-field">
+            Shift
+            <select id="pvaAdminShiftKey">
+              <option value="A">Shift A</option>
+              <option value="B">Shift B</option>
+            </select>
+          </label>
+          <label class="admin-field">Shift Label <input id="pvaAdminShift" type="text" placeholder="Day shift" /></label>
+          <label class="admin-field">Unit <input id="pvaAdminUnit" type="text" placeholder="18/SCS" /></label>
+          <label class="admin-field">Cell <input id="pvaAdminCell" type="text" placeholder="BAL" /></label>
+          <label class="admin-field">Production Y max <input id="pvaAdminProdYMax" type="number" min="1" step="1" placeholder="1000" /></label>
+          <label class="admin-field">Downtime Y max (hours) <input id="pvaAdminDownYMax" type="number" min="0.5" step="0.5" placeholder="8" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="pvaAdminTableWrap">
+          <table class="admin-table" id="pvaAdminTable">
+            <thead id="pvaAdminThead"></thead>
+            <tbody id="pvaAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="pvaAdminSave" type="button">Save</button>
+          <button class="admin-secondary-btn" id="pvaAdminReset" type="button">Reset Graph</button>
+          <span id="pvaAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="changeOverTimeAdmin">
+      <h2>Production - Change Over Time Monitoring</h2>
+      <p class="admin-note">Enter values for each C/O in minutes. Totals are auto-calculated on the frontend.</p>
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Month <input id="cotAdminMonth" type="text" placeholder="Jan-26" /></label>
+          <label class="admin-field">Shift <input id="cotAdminShift" type="text" placeholder="D/S" /></label>
+          <label class="admin-field">Unit <input id="cotAdminUnit" type="text" placeholder="18/SCS" /></label>
+          <label class="admin-field">Cell <input id="cotAdminCell" type="text" placeholder="BAL" /></label>
+          <label class="admin-field">Chart Y max <input id="cotAdminYMax" type="number" min="5" step="1" placeholder="75" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="cotAdminTableWrap">
+          <table class="admin-table" id="cotAdminTable">
+            <thead id="cotAdminThead"></thead>
+            <tbody id="cotAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="cotAdminSave" type="button">Save</button>
+          <button class="admin-secondary-btn" id="cotAdminReset" type="button">Reset Graph</button>
+          <span id="cotAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="dailyProcessCheckAdmin">
+      <h2>STD. Work - Daily Process Check Plan</h2>
+      
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Shift <input id="dpcAdminShift" type="text" placeholder="Day shift" /></label>
+          <label class="admin-field">Supervisor <input id="dpcAdminSupervisor" type="text" placeholder="G.T.Ram kannan" /></label>
+          <label class="admin-field">Month <input id="dpcAdminMonth" type="text" placeholder="Jan-26" /></label>
+          <label class="admin-field">Issue No <input id="dpcAdminIssue" type="text" placeholder="2" /></label>
+          <label class="admin-field">Doc No <input id="dpcAdminDoc" type="text" placeholder="CM / SW / 001" /></label>
+          <label class="admin-field">Color 1 (hex) <input id="dpcAdminColor1" type="text" placeholder="#ff3040" /></label>
+          <label class="admin-field">Color 2 (hex) <input id="dpcAdminColor2" type="text" placeholder="#00b050" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="dpcAdminTableWrap">
+          <table class="admin-table" id="dpcAdminTable">
+            <thead>
+              <tr>
+                <th>S.no</th>
+                <th>Member name</th>
+                <th>Process (Plan)</th>
+                <th>Process (Actual)</th>
+              </tr>
+            </thead>
+            <tbody id="dpcAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="dpcAdminSave" type="button">Save</button>
+          <span id="dpcAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="processCheckAdmin">
+      <h2>STD. Work - Process Check Sheet</h2>
+     
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Sheet (1–20) <input id="pcsAdminSlide" type="number" min="1" max="20" value="1" /></label>
+          <label class="admin-field">Shift <input id="pcsAdminShift" type="text" placeholder="Day shift" /></label>
+          <label class="admin-field">Member name <input id="pcsAdminMember" type="text" placeholder="M.ABIRAME" /></label>
+          <label class="admin-field">Supervisor <input id="pcsAdminSupervisor" type="text" placeholder="G.T.Ram kannan" /></label>
+          <label class="admin-field">Month <input id="pcsAdminMonth" type="text" placeholder="Jan-26" /></label>
+          <label class="admin-field">Issue No <input id="pcsAdminIssue" type="text" placeholder="2" /></label>
+          <label class="admin-field">Doc No <input id="pcsAdminDoc" type="text" placeholder="CM / SW / 002" /></label>
+        </div>
+
+        <h3 class="admin-subtitle-h3">Month labels</h3>
+        <div class="zone-admin-table-wrap" id="pcsAdminMonthsWrap">
+          <table class="admin-table" id="pcsAdminMonthsTable">
+            <thead>
+              <tr>
+                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="pcsAdminMonthsRow"></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="admin-subtitle-h3">View points</h3>
+        <div class="zone-admin-table-wrap" id="pcsAdminGridWrap">
+          <table class="admin-table" id="pcsAdminGridTable">
+            <thead>
+              <tr>
+                <th>S.no</th>
+                <th>View point</th>
+                <th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th>
+                <th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th>
+              </tr>
+            </thead>
+            <tbody id="pcsAdminGridBody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="admin-subtitle-h3">Bottom block</h3>
+        <div class="admin-grid" style="margin-bottom: 10px;">
+          <label class="admin-field">Process column (1-12) <input id="pcsAdminProcessCol" type="number" min="1" max="12" value="1" /></label>
+          <label class="admin-field">Process name label <input id="pcsAdminProcessLabel" type="text" placeholder="Bracket line" /></label>
+          <div class="admin-field" style="display:flex; align-items:flex-end;">
+            <button class="admin-primary-btn" id="pcsAdminProcessSet" type="button">Set label</button>
+          </div>
+        </div>
+        <div class="zone-admin-table-wrap" id="pcsAdminBottomWrap">
+          <table class="admin-table" id="pcsAdminBottomTable">
+            <thead>
+              <tr id="pcsAdminBottomHeadRow"><th>Process name</th></tr>
+            </thead>
+            <tbody>
+              <tr id="pcsAdminBottomOp"><td>Operator signature</td></tr>
+              <tr id="pcsAdminBottomSup"><td>Supervisor initials</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="pcsAdminSave" type="button">Save</button>
+          <span id="pcsAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="swpsAdmin">
+      <h2>STD. Work - Problem Solving Sheet</h2>
+    
+
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Unit <input id="swpsAdminUnit" type="text" placeholder="18/SCS" /></label>
+          <label class="admin-field">Cell <input id="swpsAdminCell" type="text" placeholder="BAL" /></label>
+          <label class="admin-field">Issue No <input id="swpsAdminIssue" type="text" placeholder="1" /></label>
+          <label class="admin-field">Doc No <input id="swpsAdminDoc" type="text" placeholder="CM / SW / 003" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="swpsAdminTableWrap">
+          <table class="admin-table" id="swpsAdminTable">
+            <thead>
+              <tr>
+                <th>S.no</th>
+                <th>Date</th>
+                <th>Process name</th>
+                <th>Problem point</th>
+                <th>Countermeasure</th>
+                <th>Resp.</th>
+                <th>Tgt. Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="swpsAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="swpsAdminSave" type="button">Save</button>
+          <span id="swpsAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="humanDevAbsenteeismAdmin">
+      <h2>Human Dev - Absenteeism Trend (Daily)</h2>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Title <input id="absAdminTitle" type="text" placeholder="ABSENTEEISM DAILY TREND" /></label>
+          <label class="admin-field">Subtitle <input id="absAdminSubtitle" type="text" placeholder="SHIFT A LEAVE TREND" /></label>
+          <label class="admin-field">Month <input id="absAdminMonth" type="text" placeholder="Dec-25" /></label>
+          <label class="admin-field">Unit <input id="absAdminUnit" type="text" placeholder="18/SCS" /></label>
+          <label class="admin-field">Line <input id="absAdminLine" type="text" placeholder="BKT" /></label>
+          <label class="admin-field">Y max <input id="absAdminYMax" type="number" min="5" step="1" placeholder="100" /></label>
+          <label class="admin-field">Issue No <input id="absAdminIssue" type="text" placeholder="1" /></label>
+          <label class="admin-field">Doc No <input id="absAdminDoc" type="text" placeholder="CM / HD / 001" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="absAdminTableWrap">
+          <table class="admin-table" id="absAdminTable">
+            <thead id="absAdminThead"></thead>
+            <tbody>
+              <tr id="absAdminRow"></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="absAdminSave" type="button">Save</button>
+          <button class="admin-secondary-btn" id="absAdminReset" type="button">Reset Graph</button>
+          <span id="absAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="humanDevSkillMatrixAdmin">
+      <h2>Human Dev - Operator Skill Matrix Image</h2>
+      <p class="admin-note">Upload a single image for the Operator Skill Matrix page.</p>
+      <div class="admin-form">
+        <label class="admin-field">
+          Skill Matrix image
+          <input id="operatorSkillUpload" type="file" accept="image/*" />
+        </label>
+        <div class="admin-actions">
+          <button class="admin-primary-btn admin-save is-hidden" id="operatorSkillSave" type="button" disabled>Save</button>
+          <span id="operatorSkillStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="humanDevTrainingScheduleAdmin">
+      <h2>Human Dev - Operator Training Schedule</h2>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <label class="admin-field">Year <input id="tsAdminYear" type="text" placeholder="25-26" /></label>
+          <label class="admin-field">Cell <input id="tsAdminCell" type="text" placeholder="BKT" /></label>
+          <label class="admin-field">Issue No <input id="tsAdminIssue" type="text" placeholder="1" /></label>
+          <label class="admin-field">Doc No <input id="tsAdminDoc" type="text" placeholder="CM / HD / 003" /></label>
+        </div>
+
+        <div class="zone-admin-table-wrap" id="tsAdminTableWrap">
+          <table class="admin-table" id="tsAdminTable">
+            <thead>
+              <tr>
+                <th>S.no</th>
+                <th>Operator Name</th>
+                <th>Training subject</th>
+                <th>Back up member planned</th>
+                <th>Responsibility</th>
+                <th>Training planned on</th>
+                <th>Operator signature</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tsAdminTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-actions">
+          <button class="admin-primary-btn" id="tsAdminSave" type="button">Save</button>
+          <span id="tsAdminStatus" class="admin-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+  <script src="admin-5szone.js"></script>
+  <script src="offline-store.js"></script>
+<script src="admin-fpp.js"></script>
+</body>
+</html>
+

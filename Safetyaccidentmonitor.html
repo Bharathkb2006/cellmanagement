@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accident Monitoring - Daily</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="acc-monitor-page-body">
+  <a href="#" class="s-back-btn" id="accBackBtn" aria-label="Go back">
+    <span class="s-back-btn-icon"></span>
+  </a>
+
+  <div class="acc-monitor-shell">
+    <div class="acc-monitor-frame">
+      <!-- Top header: Month / Title / Unit+Cell -->
+      <div class="acc-monitor-header-row">
+        <div class="acc-monitor-header-cell">
+          <div>Month</div>
+          <table class="acc-monitor-meta-table">
+            <tr>
+              <th>Month</th>
+              <td id="accMonth">Feb-26</td>
+            </tr>
+          </table>
+        </div>
+        <div class="acc-monitor-header-cell">
+          <div class="acc-monitor-header-title" id="accTitle">
+            ACCIDENT MONITORING - DAILY
+          </div>
+        </div>
+        <div class="acc-monitor-header-cell">
+          <table class="acc-monitor-meta-table">
+            <tr>
+              <th>Unit</th>
+              <td id="accUnit">18/SCS</td>
+            </tr>
+            <tr>
+              <th>Cell</th>
+              <td id="accCell">B.K.T</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Map + Legend row -->
+      <div class="acc-monitor-map-row">
+        <!-- Shift A block -->
+        <div class="acc-monitor-shift-block" id="shiftABlock">
+          <div class="acc-monitor-shift-title">SHIFT A DAILY ACCIDENT</div>
+          <svg class="acc-map-svg" viewBox="0 0 400 260">
+           
+            <circle cx="190" cy="110" r="65" fill="none" stroke="#000" stroke-width="1"/>
+            <text x="190" y="100" text-anchor="middle" font-size="12" font-weight="bold">SHIFT A</text>
+            <text x="190" y="120" text-anchor="middle" font-size="12" font-weight="bold">DAILY</text>
+            <text x="190" y="135" text-anchor="middle" font-size="12" font-weight="bold">ACCIDENT</text>
+            <!-- top row 1–6 -->
+            <g>
+              <circle class="acc-day" data-day="1" cx="130" cy="15" r="10"/><text x="130" y="18" text-anchor="middle" font-size="10">1</text>
+              <circle class="acc-day" data-day="2" cx="154" cy="15" r="10"/><text x="154" y="18" text-anchor="middle" font-size="10">2</text>
+              <circle class="acc-day" data-day="3" cx="178" cy="15" r="10"/><text x="178" y="18" text-anchor="middle" font-size="10">3</text>
+              <circle class="acc-day" data-day="4" cx="202" cy="15" r="10"/><text x="202" y="18" text-anchor="middle" font-size="10">4</text>
+              <circle class="acc-day" data-day="5" cx="226" cy="15" r="10"/><text x="226" y="18" text-anchor="middle" font-size="10">5</text>
+              <circle class="acc-day" data-day="6" cx="250" cy="15" r="10"/><text x="250" y="18" text-anchor="middle" font-size="10">6</text>
+            </g>
+            <!-- right 7–14 -->
+            <g>
+              <circle class="acc-day" data-day="7" cx="250" cy="39" r="10"/><text x="250" y="42" text-anchor="middle" font-size="10">7</text>
+              <circle class="acc-day" data-day="8" cx="274" cy="63" r="10"/><text x="274" y="66" text-anchor="middle" font-size="10">8</text>
+              <circle class="acc-day" data-day="9" cx="298" cy="63" r="10"/><text x="298" y="66" text-anchor="middle" font-size="10">9</text>
+              <circle class="acc-day" data-day="10" cx="298" cy="87" r="10"/><text x="298" y="90" text-anchor="middle" font-size="10">10</text>
+              <circle class="acc-day" data-day="11" cx="298" cy="111" r="10"/><text x="298" y="114" text-anchor="middle" font-size="10">11</text>
+              <circle class="acc-day" data-day="12" cx="298" cy="135" r="10"/><text x="298" y="138" text-anchor="middle" font-size="10">12</text>
+              <circle class="acc-day" data-day="13" cx="298" cy="159" r="10"/><text x="298" y="163" text-anchor="middle" font-size="10">13</text>
+              <circle class="acc-day" data-day="14" cx="274" cy="159" r="10"/><text x="274" y="163" text-anchor="middle" font-size="10">14</text>
+            </g>
+            <!-- bottom 15–21 -->
+            <g>
+              <circle class="acc-day" data-day="15" cx="250" cy="172" r="10"/><text x="250" y="175" text-anchor="middle" font-size="10">15</text>
+              <circle class="acc-day" data-day="16" cx="250" cy="196" r="10"/><text x="250" y="199" text-anchor="middle" font-size="10">16</text>
+              <circle class="acc-day" data-day="17" cx="226" cy="196" r="10"/><text x="226" y="199" text-anchor="middle" font-size="10">17</text>
+              <circle class="acc-day" data-day="18" cx="202" cy="196" r="10"/><text x="202" y="199" text-anchor="middle" font-size="10">18</text>
+              <circle class="acc-day" data-day="19" cx="178" cy="196" r="10"/><text x="178" y="199" text-anchor="middle" font-size="10">19</text>
+              <circle class="acc-day" data-day="20" cx="154" cy="196" r="10"/><text x="154" y="199" text-anchor="middle" font-size="10">20</text>
+              <circle class="acc-day" data-day="21" cx="130" cy="196" r="10"/><text x="130" y="199" text-anchor="middle" font-size="10">21</text>
+            </g>
+            <!-- left 22–29 -->
+            <g>
+              <circle class="acc-day" data-day="22" cx="130" cy="172" r="10"/><text x="130" y="175" text-anchor="middle" font-size="10">22</text>
+              <circle class="acc-day" data-day="23" cx="108" cy="159" r="10"/><text x="108" y="162" text-anchor="middle" font-size="10">23</text>
+              <circle class="acc-day" data-day="24" cx="84" cy="159" r="10"/><text x="84" y="162" text-anchor="middle" font-size="10">24</text>
+              <circle class="acc-day" data-day="25" cx="84" cy="135" r="10"/><text x="84" y="138" text-anchor="middle" font-size="10">25</text>
+              <circle class="acc-day" data-day="26" cx="84" cy="111" r="10"/><text x="84" y="114" text-anchor="middle" font-size="10">26</text>
+              <circle class="acc-day" data-day="27" cx="84" cy="87" r="10"/><text x="84" y="90" text-anchor="middle" font-size="10">27</text>
+              <circle class="acc-day" data-day="28" cx="84" cy="63" r="10"/><text x="84" y="66" text-anchor="middle" font-size="10">28</text>
+              <circle class="acc-day" data-day="29" cx="108" cy="63" r="10"/><text x="108" y="66" text-anchor="middle" font-size="10">29</text>
+            </g>
+            <!-- inner top 30–31 -->
+            <g>
+              <circle class="acc-day" data-day="30" cx="130" cy="39" r="10"/><text x="130" y="42" text-anchor="middle" font-size="10">30</text>
+              <circle class="acc-day" data-day="31" cx="154" cy="39" r="10"/><text x="154" y="42" text-anchor="middle" font-size="10">31</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Shift B block -->
+        <div class="acc-monitor-shift-block" id="shiftBBlock">
+          <div class="acc-monitor-shift-title">SHIFT B DAILY ACCIDENT</div>
+          <svg class="acc-map-svg" viewBox="0 0 400 260">
+            <circle cx="190" cy="110" r="65" fill="none" stroke="#000" stroke-width="1"/>
+            <text x="190" y="100" text-anchor="middle" font-size="12" font-weight="bold">SHIFT B</text>
+            <text x="190" y="120" text-anchor="middle" font-size="12" font-weight="bold">DAILY</text>
+            <text x="190" y="135" text-anchor="middle" font-size="12" font-weight="bold">ACCIDENT</text>
+            <g>
+              <circle class="acc-day" data-day="1" cx="130" cy="15" r="10"/><text x="130" y="18" text-anchor="middle" font-size="10">1</text>
+              <circle class="acc-day" data-day="2" cx="154" cy="15" r="10"/><text x="154" y="18" text-anchor="middle" font-size="10">2</text>
+              <circle class="acc-day" data-day="3" cx="178" cy="15" r="10"/><text x="178" y="18" text-anchor="middle" font-size="10">3</text>
+              <circle class="acc-day" data-day="4" cx="202" cy="15" r="10"/><text x="202" y="18" text-anchor="middle" font-size="10">4</text>
+              <circle class="acc-day" data-day="5" cx="226" cy="15" r="10"/><text x="226" y="18" text-anchor="middle" font-size="10">5</text>
+              <circle class="acc-day" data-day="6" cx="250" cy="15" r="10"/><text x="250" y="18" text-anchor="middle" font-size="10">6</text>
+            </g>
+            <!-- right 7–14 -->
+            <g>
+              <circle class="acc-day" data-day="7" cx="250" cy="39" r="10"/><text x="250" y="42" text-anchor="middle" font-size="10">7</text>
+              <circle class="acc-day" data-day="8" cx="274" cy="63" r="10"/><text x="274" y="66" text-anchor="middle" font-size="10">8</text>
+              <circle class="acc-day" data-day="9" cx="298" cy="63" r="10"/><text x="298" y="66" text-anchor="middle" font-size="10">9</text>
+              <circle class="acc-day" data-day="10" cx="298" cy="87" r="10"/><text x="298" y="90" text-anchor="middle" font-size="10">10</text>
+              <circle class="acc-day" data-day="11" cx="298" cy="111" r="10"/><text x="298" y="114" text-anchor="middle" font-size="10">11</text>
+              <circle class="acc-day" data-day="12" cx="298" cy="135" r="10"/><text x="298" y="138" text-anchor="middle" font-size="10">12</text>
+              <circle class="acc-day" data-day="13" cx="298" cy="159" r="10"/><text x="298" y="162" text-anchor="middle" font-size="10">13</text>
+              <circle class="acc-day" data-day="14" cx="274" cy="159" r="10"/><text x="274" y="162" text-anchor="middle" font-size="10">14</text>
+            </g>
+            <!-- bottom 15–21 -->
+            <g>
+              <circle class="acc-day" data-day="15" cx="250" cy="172" r="10"/><text x="250" y="175" text-anchor="middle" font-size="10">15</text>
+              <circle class="acc-day" data-day="16" cx="250" cy="196" r="10"/><text x="250" y="199" text-anchor="middle" font-size="10">16</text>
+              <circle class="acc-day" data-day="17" cx="226" cy="196" r="10"/><text x="226" y="199" text-anchor="middle" font-size="10">17</text>
+              <circle class="acc-day" data-day="18" cx="202" cy="196" r="10"/><text x="202" y="199" text-anchor="middle" font-size="10">18</text>
+              <circle class="acc-day" data-day="19" cx="178" cy="196" r="10"/><text x="178" y="199" text-anchor="middle" font-size="10">19</text>
+              <circle class="acc-day" data-day="20" cx="154" cy="196" r="10"/><text x="154" y="199" text-anchor="middle" font-size="10">20</text>
+              <circle class="acc-day" data-day="21" cx="130" cy="196" r="10"/><text x="130" y="199" text-anchor="middle" font-size="10">21</text>
+            </g>
+            <!-- left 22–29 -->
+            <g>
+              <circle class="acc-day" data-day="22" cx="132" cy="172" r="10"/><text x="132" y="175" text-anchor="middle" font-size="10">22</text>
+              <circle class="acc-day" data-day="23" cx="108" cy="159" r="10"/><text x="108" y="162" text-anchor="middle" font-size="10">23</text>
+              <circle class="acc-day" data-day="24" cx="84" cy="159" r="10"/><text x="84" y="162" text-anchor="middle" font-size="10">24</text>
+              <circle class="acc-day" data-day="25" cx="84" cy="135" r="10"/><text x="84" y="138" text-anchor="middle" font-size="10">25</text>
+              <circle class="acc-day" data-day="26" cx="84" cy="111" r="10"/><text x="84" y="114" text-anchor="middle" font-size="10">26</text>
+              <circle class="acc-day" data-day="27" cx="84" cy="87" r="10"/><text x="84" y="90" text-anchor="middle" font-size="10">27</text>
+              <circle class="acc-day" data-day="28" cx="84" cy="63" r="10"/><text x="84" y="66" text-anchor="middle" font-size="10">28</text>
+              <circle class="acc-day" data-day="29" cx="108" cy="63" r="10"/><text x="108" y="66" text-anchor="middle" font-size="10">29</text>
+            </g>
+            <!-- inner top 30–31 -->
+            <g>
+              <circle class="acc-day" data-day="30" cx="130" cy="39" r="10"/><text x="130" y="42" text-anchor="middle" font-size="10">30</text>
+              <circle class="acc-day" data-day="31" cx="154" cy="39" r="10"/><text x="154" y="42" text-anchor="middle" font-size="10">31</text>
+            </g>
+          </svg>
+        </div>
+    
+       
+
+        <!-- Legend -->
+        <div class="acc-monitor-legend" id="accLegend">
+          <div class="acc-legend-title">Legend</div>
+          <div class="acc-legend-row">
+            <button type="button" class="acc-legend-item" data-state="accident">
+              <span class="acc-legend-swatch acc-legend-swatch--accident"></span>
+              <span class="acc-legend-label">Accident</span>
+            </button>
+          </div>
+          <div class="acc-legend-row">
+            <button type="button" class="acc-legend-item" data-state="near">
+              <span class="acc-legend-swatch acc-legend-swatch--near"></span>
+              <span class="acc-legend-label">Near Miss</span>
+            </button>
+          </div>
+          <div class="acc-legend-row">
+            <button type="button" class="acc-legend-item" data-state="safe">
+              <span class="acc-legend-swatch acc-legend-swatch--safe"></span>
+              <span class="acc-legend-label">No Accident</span>
+            </button>
+          </div>
+          <div class="acc-legend-row">
+            <button type="button" class="acc-legend-item" data-state="none">
+              <span class="acc-legend-swatch acc-legend-swatch--none"></span>
+              <span class="acc-legend-label">No plan /</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details table -->
+      <table class="acc-monitor-table">
+        <thead>
+          <tr>
+            <th>S.no</th>
+            <th>Date</th>
+            <th>Shift</th>
+            <th>Accident details</th>
+            <th>Counter measure</th>
+            <th>Resp.</th>
+            <th>Tgt. Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Empty rows for manual / backend fill -->
+          <!-- 8 rows to match reference look -->
+          <tr>
+            <td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="acc-monitor-footer">
+        <div>ISSUE NO : <span id="accIssueNo">2</span></div>
+        <div>DOC NO : <span id="accDocNo">CM / S / 001</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="page-content.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var backBtn = document.getElementById('accBackBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.location.href = 'index.html';
+        });
+      }
+      var legend = document.getElementById('accLegend');
+      if (!legend) return;
+
+      var activeState = null;
+
+      legend.addEventListener('click', function (e) {
+        var item = e.target.closest('.acc-legend-item');
+        if (!item) return;
+        var state = item.getAttribute('data-state');
+        if (!state) return;
+        activeState = state;
+
+        legend.querySelectorAll('.acc-legend-item').forEach(function (el) {
+          el.classList.toggle('is-active', el === item);
+        });
+      });
+
+      document.querySelectorAll('.acc-map-svg circle.acc-day').forEach(function (c) {
+        c.addEventListener('click', function () {
+          if (!activeState) return;
+          c.setAttribute('data-state', activeState);
+        });
+      });
+
+      // Apply admin-configured header + table content
+      if (window.BIContent) {
+        var content = window.BIContent.load();
+        var cfg = content && content.safety && content.safety.accidentMonitor ? content.safety.accidentMonitor : null;
+        if (cfg) {
+          var mEl = document.getElementById('accMonth');
+          var tEl = document.getElementById('accTitle');
+          var uEl = document.getElementById('accUnit');
+          var cEl = document.getElementById('accCell');
+          var iEl = document.getElementById('accIssueNo');
+          var dEl = document.getElementById('accDocNo');
+          if (mEl && typeof cfg.month === 'string') mEl.textContent = cfg.month;
+          if (tEl && typeof cfg.title === 'string') tEl.textContent = cfg.title;
+          if (uEl && typeof cfg.unit === 'string') uEl.textContent = cfg.unit;
+          if (cEl && typeof cfg.cell === 'string') cEl.textContent = cfg.cell;
+          if (iEl && typeof cfg.issueNo === 'string') iEl.textContent = cfg.issueNo;
+          if (dEl && typeof cfg.docNo === 'string') dEl.textContent = cfg.docNo;
+
+          var tbody = document.querySelector('.acc-monitor-table tbody');
+          if (tbody && Array.isArray(cfg.rows)) {
+            tbody.innerHTML = '';
+            cfg.rows.slice(0, 8).forEach(function (r, idx) {
+              var tr = document.createElement('tr');
+              function cell(text) {
+                var td = document.createElement('td');
+                td.textContent = text || '';
+                return td;
+              }
+              tr.appendChild(cell(r.sno || (idx + 1)));
+              tr.appendChild(cell(r.date));
+              tr.appendChild(cell(r.shift));
+              tr.appendChild(cell(r.details));
+              tr.appendChild(cell(r.counter));
+              tr.appendChild(cell(r.resp));
+              tr.appendChild(cell(r.tgtDate));
+              tr.appendChild(cell(r.status));
+              tbody.appendChild(tr);
+            });
+          }
+        }
+      }
+
+      // Two-slide view (duplicate slide 1) + keyboard arrows
+      (function initAccTwoSlide() {
+        var frame = document.querySelector('.acc-monitor-frame');
+        if (!frame) return;
+
+        var parent = frame.parentElement;
+        if (!parent) return;
+
+        var slider = document.createElement('div');
+        slider.className = 'acc-two-slide';
+        var track = document.createElement('div');
+        track.className = 'acc-two-slide-track';
+        slider.appendChild(track);
+
+        var slide1 = document.createElement('div');
+        slide1.className = 'acc-two-slide-item';
+        var slide2 = document.createElement('div');
+        slide2.className = 'acc-two-slide-item';
+
+        // Move the existing frame into slide1
+        slide1.appendChild(frame);
+
+        // Clone frame into slide2 (strip ids to avoid duplicates)
+        var clone = frame.cloneNode(true);
+        Array.prototype.slice.call(clone.querySelectorAll('[id]')).forEach(function (el) {
+          el.removeAttribute('id');
+        });
+        slide2.appendChild(clone);
+
+        track.appendChild(slide1);
+        track.appendChild(slide2);
+
+        parent.appendChild(slider);
+        // slider now contains frame; remove any leftover empty wrappers if needed
+
+        var idx = 0;
+        function render() {
+          track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+        }
+        function next() { idx = (idx + 1) % 2; render(); }
+        function prev() { idx = (idx + 1 + 2 - 1) % 2; render(); }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            next();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prev();
+          }
+        });
+
+        render();
+      })();
+    })();
+  </script>
+</body>
+</html>
+
